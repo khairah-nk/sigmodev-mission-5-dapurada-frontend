@@ -1,0 +1,50 @@
+import Button from "react-bootstrap/Button";
+import Form from "react-bootstrap/Form";
+import { AGES } from "../categories";
+
+// The orange part at the top of the page
+function Header({ age, loaded, readyCount, message, onAgeChange, onAdd, onPick }) {
+  return (
+    <header className="hero py-4">
+      <div className="container">
+        <div className="d-flex justify-content-between align-items-center mb-5">
+          <div className="logo fs-3">Dapur<span>Ada</span></div>
+          <Button variant="light" onClick={onAdd}>Add recipe</Button>
+        </div>
+
+        <div className="row align-items-center">
+          <div className="col-md-8">
+            <h1>Anak makan apa hari ini?</h1>
+            <p className="fs-5 mt-3 mb-0">
+              Baby and toddler food from what's in your kitchen. No added salt or sugar.
+            </p>
+            <Form.Select
+              className="w-auto mt-3"
+              aria-label="How old is your child?"
+              value={age}
+              onChange={(event) => onAgeChange(event.target.value)}
+            >
+              <option value="">How old is your child?</option>
+              {AGES.map((name) => (
+                <option key={name} value={name}>{name}</option>
+              ))}
+            </Form.Select>
+            {loaded && (
+              <p className="fs-5 mt-3 mb-0">Recipes you can cook right now: {readyCount}</p>
+            )}
+            <Button className="mt-3" variant="dark" size="lg" onClick={onPick} disabled={!loaded}>
+              Pick for me
+            </Button>
+            <p className="logo fs-3 mt-3 mb-0" aria-live="polite">{message}</p>
+          </div>
+          <div className="col-md-4 text-center mt-4">
+            <img src="/drawings/egg.svg" alt="" width="130" />
+            <img src="/drawings/carrot.svg" alt="" width="100" />
+          </div>
+        </div>
+      </div>
+    </header>
+  );
+}
+
+export default Header;
