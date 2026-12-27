@@ -18,7 +18,7 @@ function Header({
     <header className="hero py-4">
       <div className="container">
         <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-5">
-          <div className="logo fs-3">AnakMakan<span>Apa</span></div>
+          <div className="logo fs-3">Anak<span>Makan</span>Apa</div>
           <div className="d-flex align-items-center gap-3">
             <Form.Check
               type="switch"

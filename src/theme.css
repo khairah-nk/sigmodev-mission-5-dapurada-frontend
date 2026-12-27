@@ -53,8 +53,9 @@ h4,
 }
 
 /* Orange text would disappear on an orange background */
+/* "Makan" is white, so each word in the logo stands out */
 .hero .logo span {
-  color: inherit;
+  color: white;
 }
 
 .hero h1 {
