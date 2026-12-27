@@ -1,7 +1,7 @@
 import { useState } from "react";
 import Button from "react-bootstrap/Button";
 import Card from "react-bootstrap/Card";
-import { getDrawing, getThumbnail } from "../utils/helpers";
+import { getThumbnail } from "../utils/helpers";
 import Nutrition from "./Nutrition";
 
 function RecipeCard({ recipe, missing, isAdmin, onView, onEdit, onDelete, onCooked, onAddMissing }) {
@@ -23,7 +23,7 @@ function RecipeCard({ recipe, missing, isAdmin, onView, onEdit, onDelete, onCook
         {thumbnail ? (
           <img className="photo" src={thumbnail} alt={"Video of " + recipe.name} />
         ) : (
-          <img src={getDrawing(recipe)} alt="" />
+          <img src="/drawings/bowl.svg" alt="" />
         )}
       </div>
 

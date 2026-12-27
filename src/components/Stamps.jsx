@@ -1,5 +1,3 @@
-import { getDrawing } from "../utils/helpers";
-
 function Stamps({ recipes }) {
   const cooked = recipes.filter((recipe) => recipe.times_cooked > 0);
 
@@ -16,7 +14,7 @@ function Stamps({ recipes }) {
         {recipes.map((recipe) => (
           <div className="stamp" key={recipe.id}>
             <div className={recipe.times_cooked > 0 ? "stamp-circle done" : "stamp-circle"}>
-              <img src={getDrawing(recipe)} alt="" />
+              <img src="/drawings/bowl.svg" alt="" />
             </div>
             {recipe.name}
             <br />

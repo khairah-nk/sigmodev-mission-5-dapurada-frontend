@@ -26,18 +26,6 @@ export function getOtherRecipes(recipes, items) {
     .sort((a, b) => getMissing(a, items).length - getMissing(b, items).length);
 }
 
-// Chooses a drawing that suits the recipe
-export function getDrawing(recipe) {
-  const list = recipe.ingredients;
-
-  if (list.includes("fish") || list.includes("salmon")) return "/drawings/fish.svg";
-  if (list.includes("banana")) return "/drawings/banana.svg";
-  if (list.includes("chicken")) return "/drawings/chicken.svg";
-  if (list.includes("egg")) return "/drawings/egg.svg";
-  if (list.includes("carrot")) return "/drawings/carrot.svg";
-  return "/drawings/bowl.svg";
-}
-
 // Gets the picture YouTube already has for the video.
 // Returns "" if there is no YouTube link, so we can show a drawing instead.
 export function getThumbnail(recipe) {
