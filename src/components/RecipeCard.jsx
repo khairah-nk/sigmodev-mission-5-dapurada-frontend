@@ -1,12 +1,26 @@
+import { useState } from "react";
 import Button from "react-bootstrap/Button";
 import Card from "react-bootstrap/Card";
 import { getAllergens, getDrawing, getThumbnail } from "../utils/helpers";
 import Nutrition from "./Nutrition";
 
 function RecipeCard({ recipe, missing, isAdmin, onView, onEdit, onDelete, onCooked, onAddMissing }) {
+  const [saving, setSaving] = useState(false);
+  const cooked = recipe.times_cooked > 0;
   const ready = missing.length === 0;
   const allergens = getAllergens(recipe);
   const thumbnail = getThumbnail(recipe);
+
+  // Turn the button off while saving, so a double click only counts once
+  async function handleCooked() {
+    setSaving(true);
+    await onCooked();
+    setSaving(false);
+  }
+
+  let cookLabel = "I cooked this";
+  if (cooked) cookLabel = "I cooked it again";
+  if (saving) cookLabel = "Saving...";
 
   return (
     <Card className="h-100">
@@ -15,6 +29,14 @@ function RecipeCard({ recipe, missing, isAdmin, onView, onEdit, onDelete, onCook
           <img className="photo" src={thumbnail} alt={"Video of " + recipe.name} />
         ) : (
           <img src={getDrawing(recipe)} alt="" />
+        )}
+
+        {/* A new key makes the stamp animation play again after each click */}
+        {cooked && (
+          <div className="cooked-stamp" key={recipe.times_cooked}>
+            <strong>Sedap!</strong>
+            Cooked {recipe.times_cooked}×
+          </div>
         )}
       </div>
 
@@ -38,7 +60,9 @@ function RecipeCard({ recipe, missing, isAdmin, onView, onEdit, onDelete, onCook
 
         <div className="mt-auto d-flex flex-wrap gap-2">
           {ready ? (
-            <Button variant="primary" onClick={onCooked}>I cooked this</Button>
+            <Button variant={cooked ? "light" : "primary"} onClick={handleCooked} disabled={saving}>
+              {cookLabel}
+            </Button>
           ) : (
             <Button variant="primary" onClick={onAddMissing}>Add to grocery list</Button>
           )}

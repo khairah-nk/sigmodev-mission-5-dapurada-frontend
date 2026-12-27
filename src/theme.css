@@ -84,6 +84,7 @@ h4,
 
 /* Coloured area at the top of a card, holds a drawing */
 .card-pic {
+  position: relative; /* so the cooked stamp can sit on top */
   height: 200px;
   overflow: hidden;
   border-radius: 10px 10px 0 0;
@@ -231,6 +232,46 @@ h4,
   font-size: 1.2rem;
   line-height: 1;
   padding: 4px 8px;
+}
+
+/* The stamp on the picture of a recipe you have cooked */
+.cooked-stamp {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 104px;
+  height: 104px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--labu);
+  border: 2px solid var(--kicap);
+  outline: 4px solid white;
+  border-radius: 50%;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transform: rotate(-10deg);
+  animation: stamp-down 0.35s ease-out;
+}
+
+.cooked-stamp strong {
+  font-size: 1.15rem;
+}
+
+/* Starts big, then lands on the card like a real stamp */
+@keyframes stamp-down {
+  from {
+    opacity: 0;
+    transform: rotate(-10deg) scale(2);
+  }
+}
+
+/* No movement for people who turned animations off */
+@media (prefers-reduced-motion: reduce) {
+  .cooked-stamp {
+    animation: none;
+  }
 }
 
 /* Round stamp for a recipe you have cooked */
