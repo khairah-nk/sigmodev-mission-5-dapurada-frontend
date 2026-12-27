@@ -1,0 +1,241 @@
+/* DapurAda brand theme. Import this AFTER bootstrap.min.css. */
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=Plus+Jakarta+Sans:wght@400;600&display=swap");
+
+:root {
+  /* Labu: main colour, buttons and stamps */
+  --labu: #ff5a00;
+  --labu-hover: #ff7a33;
+  --labu-dark: #a33a00;
+  --labu-light: #ffe0cc;
+
+  /* Kicap: header, main text, "ready to cook" */
+  --kicap: #262626;
+  --muted: #625a52;
+
+  /* Santan: page background */
+  --santan: #fff7ec;
+  --line: #ecdfcd;
+
+  /* Delete and errors only */
+  --danger: #b4123c;
+
+  /* Bootstrap settings */
+  --bs-body-bg: var(--santan);
+  --bs-body-color: var(--kicap);
+  --bs-body-font-family: "Plus Jakarta Sans", sans-serif;
+  --bs-border-color: var(--line);
+  --bs-link-color-rgb: 163, 58, 0;
+  --bs-link-hover-color-rgb: 38, 38, 38;
+}
+
+h1,
+h2,
+h3,
+.logo {
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.logo span {
+  color: var(--labu);
+}
+
+/* Big orange section at the top of the page */
+.hero {
+  background: var(--labu);
+  color: var(--kicap);
+  border-bottom: 2px solid var(--kicap);
+}
+
+/* Orange text would disappear on an orange background */
+.hero .logo span {
+  color: inherit;
+}
+
+.hero h1 {
+  font-size: clamp(3rem, 11vw, 6rem);
+  line-height: 0.92;
+  text-wrap: balance;
+}
+
+/* Black section, for example "Unlock 2 recipes" */
+.strip {
+  background: var(--kicap);
+  color: var(--santan);
+}
+
+.strip span {
+  color: var(--labu);
+}
+
+.card {
+  --bs-card-border-color: var(--kicap);
+  --bs-card-border-width: 2px;
+  --bs-card-border-radius: 14px;
+  --bs-card-inner-border-radius: 12px;
+  --bs-card-bg: white;
+  overflow: hidden;
+}
+
+/* Coloured area at the top of a card, holds a drawing */
+.card-pic {
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--labu-light);
+  border-bottom: 2px solid var(--kicap);
+}
+
+.card-pic.orange {
+  background: var(--labu);
+}
+
+.card-pic img {
+  width: 86px;
+}
+
+.btn {
+  --bs-btn-border-radius: 10px;
+  --bs-btn-border-width: 2px;
+  --bs-btn-font-weight: 600;
+}
+
+/* <Button variant="primary"> */
+.btn-primary {
+  /* Dark text, because white on this orange is hard to read */
+  --bs-btn-color: var(--kicap);
+  --bs-btn-bg: var(--labu);
+  --bs-btn-border-color: var(--kicap);
+  --bs-btn-hover-color: var(--kicap);
+  --bs-btn-hover-bg: var(--labu-hover);
+  --bs-btn-hover-border-color: var(--kicap);
+  --bs-btn-active-color: var(--kicap);
+  --bs-btn-active-bg: var(--labu-hover);
+  --bs-btn-active-border-color: var(--kicap);
+  --bs-btn-disabled-color: var(--kicap);
+  --bs-btn-disabled-bg: var(--labu);
+  --bs-btn-disabled-border-color: var(--kicap);
+  --bs-btn-focus-shadow-rgb: 255, 90, 0;
+}
+
+/* <Button variant="dark">, main button on orange */
+.btn-dark {
+  --bs-btn-color: var(--santan);
+  --bs-btn-bg: var(--kicap);
+  --bs-btn-border-color: var(--kicap);
+}
+
+/* <Button variant="light">, second button on orange */
+.btn-light {
+  --bs-btn-color: var(--kicap);
+  --bs-btn-bg: white;
+  --bs-btn-border-color: var(--kicap);
+  --bs-btn-hover-color: var(--kicap);
+  --bs-btn-hover-bg: var(--santan);
+  --bs-btn-hover-border-color: var(--kicap);
+  --bs-btn-active-bg: var(--santan);
+  --bs-btn-active-border-color: var(--kicap);
+}
+
+/* <Button variant="outline-danger"> */
+.btn-outline-danger {
+  --bs-btn-color: var(--danger);
+  --bs-btn-border-color: var(--danger);
+  --bs-btn-hover-bg: var(--danger);
+  --bs-btn-hover-border-color: var(--danger);
+  --bs-btn-active-bg: var(--danger);
+  --bs-btn-active-border-color: var(--danger);
+  --bs-btn-focus-shadow-rgb: 180, 18, 60;
+}
+
+/* <span className="tag tag-ready">Ready to cook</span> */
+.tag {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.tag-ready {
+  background: var(--kicap);
+  color: white;
+}
+
+.tag-need {
+  background: var(--labu-light);
+  color: var(--labu-dark);
+}
+
+/* Small ingredient label in the kitchen */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 4px 2px 12px;
+  background: var(--labu-light);
+  border: 2px solid var(--kicap);
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+.chip button {
+  border: 0;
+  background: none;
+  color: var(--kicap);
+  font-size: 1.2rem;
+  line-height: 1;
+  padding: 4px 8px;
+}
+
+/* Round stamp for a recipe you have cooked */
+.stamp {
+  width: 100px;
+  text-align: center;
+  font-size: 0.85rem;
+}
+
+.stamp-circle {
+  width: 84px;
+  height: 84px;
+  margin: 0 auto 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px dashed var(--muted);
+  border-radius: 50%;
+}
+
+.stamp-circle.done {
+  border: 2px solid var(--kicap);
+  background: var(--labu);
+}
+
+.stamp-circle img {
+  width: 48px;
+}
+
+.stamp-circle:not(.done) img {
+  opacity: 0.3;
+}
+
+.modal-content {
+  border: 2px solid var(--kicap);
+  border-radius: 14px;
+}
+
+/* Keeps the line breaks in the cooking steps */
+.steps {
+  white-space: pre-line;
+}
+
+/* Checkboxes in our colours */
+.form-check-input[type="checkbox"] {
+  border: 2px solid var(--kicap);
+}
+
+.form-check-input:checked {
+  background-color: var(--kicap);
+}
