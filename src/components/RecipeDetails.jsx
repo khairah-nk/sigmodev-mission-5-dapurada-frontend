@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import Modal from "react-bootstrap/Modal";
 import { sendRequest } from "../api";
+import { getAllergens } from "../helpers";
+import Nutrition from "./Nutrition";
 
 function RecipeDetails({ id, onClose }) {
   const [recipe, setRecipe] = useState(null);
@@ -33,10 +35,15 @@ function RecipeDetails({ id, onClose }) {
         {recipe && (
           <>
             {recipe.chef && <p className="mb-1">By {recipe.chef}</p>}
-            <p>Category: {recipe.category}</p>
+            <p className="mb-1">Age: {recipe.age}</p>
+            <p className="mb-1">Category: {recipe.category}</p>
+            <Nutrition recipe={recipe} />
 
-            <h3 className="fs-5">Ingredients</h3>
+            <h3 className="fs-5 mt-3">Ingredients</h3>
             <p>{recipe.ingredients.join(", ")}</p>
+            {getAllergens(recipe).length > 0 && (
+              <p>Common allergens: {getAllergens(recipe).join(", ")}</p>
+            )}
 
             {recipe.instructions && (
               <>

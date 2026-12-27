@@ -1,10 +1,12 @@
 // The types of recipe you can choose from
 export const CATEGORIES = [
-  "Chicken",
-  "Beef",
-  "Seafood",
+  "Puree and porridge",
+  "Rice and pasta",
   "Egg",
-  "Vegetables and tofu",
-  "Rice and noodles",
-  "Other",
+  "Soup",
+  "Finger food",
+  "Snack",
 ];
+
+// The age groups. These must match the ones in the API.
+export const AGES = ["6-8 months", "9-11 months", "1-2 years"];

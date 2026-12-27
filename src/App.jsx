@@ -3,8 +3,8 @@ import Alert from "react-bootstrap/Alert";
 import Button from "react-bootstrap/Button";
 import Form from "react-bootstrap/Form";
 import { sendRequest } from "./api";
-import { CATEGORIES } from "./categories";
-import { findBestBuy, getMissing } from "./helpers";
+import { AGES, CATEGORIES } from "./categories";
+import { findBestBuy, getMissing, pickRandom } from "./helpers";
 import Kitchen from "./components/Kitchen";
 import RecipeCard from "./components/RecipeCard";
 import RecipeDetails from "./components/RecipeDetails";
@@ -18,9 +18,15 @@ function App() {
   const [loaded, setLoaded] = useState(false);
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
+  const [age, setAge] = useState(""); // "" shows every age
   const [category, setCategory] = useState(""); // "" shows every category
   const [selectedId, setSelectedId] = useState(null); // recipe open in the details pop-up
   const [formRecipe, setFormRecipe] = useState(null); // null = closed, {} = adding, recipe = editing
+
+  // Show only the chosen age and category
+  const shownRecipes = recipes
+    .filter((recipe) => age === "" || recipe.age === age)
+    .filter((recipe) => category === "" || recipe.category === category);
 
   // Load everything once, when the page opens
   useEffect(() => {
@@ -50,6 +56,7 @@ function App() {
     } else {
       const saved = await sendRequest("/recipes", "POST", values);
       setRecipes([saved, ...recipes]);
+      setAge("");
       setCategory(""); // show everything, so the new recipe is not hidden
     }
     setFormRecipe(null);
@@ -79,14 +86,15 @@ function App() {
   }
 
   function pickRecipe() {
-    const ready = recipes.filter((recipe) => getMissing(recipe, items).length === 0);
+    // Only pick from the chosen age and category
+    const ready = shownRecipes.filter((recipe) => getMissing(recipe, items).length === 0);
 
     if (ready.length === 0) {
-      setMessage("Nothing is ready yet. Add what's in your kitchen first.");
+      setMessage("Nothing is ready here. Add what's in your kitchen, or change the age or category.");
       return;
     }
 
-    const random = ready[Math.floor(Math.random() * ready.length)];
+    const random = pickRandom(ready);
     setMessage("Cook " + random.name + "!");
   }
 
@@ -152,13 +160,8 @@ function App() {
 
   // ---------- Things we can work out from the data ----------
 
-  const readyCount = recipes.filter((recipe) => getMissing(recipe, items).length === 0).length;
-  const bestBuy = findBestBuy(recipes, items);
-
-  // Show only the chosen category
-  const shownRecipes = recipes.filter(
-    (recipe) => category === "" || recipe.category === category
-  );
+  const readyCount = shownRecipes.filter((recipe) => getMissing(recipe, items).length === 0).length;
+  const bestBuy = findBestBuy(shownRecipes, items);
 
   // Recipes with the fewest missing ingredients come first
   const sortedRecipes = [...shownRecipes].sort(
@@ -176,7 +179,21 @@ function App() {
 
           <div className="row align-items-center">
             <div className="col-md-8">
-              <h1>Masak apa hari ini?</h1>
+              <h1>Anak makan apa hari ini?</h1>
+              <p className="fs-5 mt-3 mb-0">
+                Baby and toddler food from what's in your kitchen. No added salt or sugar.
+              </p>
+              <Form.Select
+                className="w-auto mt-3"
+                aria-label="How old is your child?"
+                value={age}
+                onChange={(event) => setAge(event.target.value)}
+              >
+                <option value="">How old is your child?</option>
+                {AGES.map((name) => (
+                  <option key={name} value={name}>{name}</option>
+                ))}
+              </Form.Select>
               {loaded && (
                 <p className="fs-5 mt-3 mb-0">Recipes you can cook right now: {readyCount}</p>
               )}
@@ -187,7 +204,7 @@ function App() {
             </div>
             <div className="col-md-4 text-center mt-4">
               <img src="/drawings/egg.svg" alt="" width="130" />
-              <img src="/drawings/chilli.svg" alt="" width="100" />
+              <img src="/drawings/carrot.svg" alt="" width="100" />
             </div>
           </div>
         </div>
@@ -229,8 +246,14 @@ function App() {
             )}
 
             {recipes.length > 0 && shownRecipes.length === 0 && (
-              <p>No recipes in this category yet.</p>
+              <p>No recipes for this age and category yet.</p>
             )}
+
+            <p>
+              Ages are only a guide. Try one new food at a time and watch for allergies. Take out
+              every bone, cut food small, and always stay with your child while they eat. Not sure?
+              Ask your doctor.
+            </p>
 
             <div className="row g-3">
               {sortedRecipes.map((recipe) => {

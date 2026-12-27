@@ -173,6 +173,12 @@ h3,
   color: white;
 }
 
+.tag-age {
+  background: var(--santan);
+  color: var(--kicap);
+  outline: 1px solid var(--kicap);
+}
+
 .tag-need {
   background: var(--labu-light);
   color: var(--labu-dark);

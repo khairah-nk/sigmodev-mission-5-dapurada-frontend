@@ -9,7 +9,7 @@ function Stamps({ recipes }) {
     total = total + recipe.times_cooked;
   });
 
-  let level = "Budak dapur";
+  let level = "Baru mula";
   if (total >= 3) level = "Tukang masak";
   if (total >= 6) level = "Ketua dapur";
 

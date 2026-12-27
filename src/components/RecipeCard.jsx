@@ -1,9 +1,11 @@
 import Button from "react-bootstrap/Button";
 import Card from "react-bootstrap/Card";
-import { getDrawing, getThumbnail } from "../helpers";
+import { getAllergens, getDrawing, getThumbnail } from "../helpers";
+import Nutrition from "./Nutrition";
 
 function RecipeCard({ recipe, missing, onView, onEdit, onDelete, onCooked, onAddMissing }) {
   const ready = missing.length === 0;
+  const allergens = getAllergens(recipe);
   const thumbnail = getThumbnail(recipe);
 
   return (
@@ -17,7 +19,8 @@ function RecipeCard({ recipe, missing, onView, onEdit, onDelete, onCooked, onAdd
       </div>
 
       <Card.Body className="d-flex flex-column">
-        <div>
+        <div className="d-flex flex-wrap gap-1">
+          <span className="tag tag-age">{recipe.age}</span>
           {ready ? (
             <span className="tag tag-ready">Ready to cook</span>
           ) : (
@@ -28,7 +31,9 @@ function RecipeCard({ recipe, missing, onView, onEdit, onDelete, onCooked, onAdd
         <h3 className="fs-4 mt-2 mb-1">{recipe.name}</h3>
         {recipe.chef && <p className="mb-1">By {recipe.chef}</p>}
         <p className="mb-1">Category: {recipe.category}</p>
-        <p>{recipe.ingredients.join(", ")}</p>
+        <Nutrition recipe={recipe} />
+        <p className="mb-1">{recipe.ingredients.join(", ")}</p>
+        <p>{allergens.length > 0 && "Common allergens: " + allergens.join(", ")}</p>
 
         <div className="mt-auto d-flex flex-wrap gap-2">
           {ready ? (

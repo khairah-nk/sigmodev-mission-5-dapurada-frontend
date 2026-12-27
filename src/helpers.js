@@ -1,3 +1,5 @@
+import { ALLERGENS } from "./ingredients";
+
 // Gives the ingredients of a recipe that are not in the kitchen
 export function getMissing(recipe, items) {
   const kitchen = items
@@ -11,11 +13,17 @@ export function getMissing(recipe, items) {
 export function getDrawing(recipe) {
   const list = recipe.ingredients;
 
-  if (list.includes("rice") || list.includes("noodles")) return "/drawings/bowl.svg";
+  if (list.includes("fish") || list.includes("salmon")) return "/drawings/fish.svg";
+  if (list.includes("banana")) return "/drawings/banana.svg";
   if (list.includes("chicken")) return "/drawings/chicken.svg";
-  if (list.includes("fish") || list.includes("prawn") || list.includes("squid")) return "/drawings/fish.svg";
   if (list.includes("egg")) return "/drawings/egg.svg";
-  return "/drawings/chilli.svg";
+  if (list.includes("carrot")) return "/drawings/carrot.svg";
+  return "/drawings/bowl.svg";
+}
+
+// Gives the ingredients that often cause allergies
+export function getAllergens(recipe) {
+  return recipe.ingredients.filter((name) => ALLERGENS.includes(name));
 }
 
 // Gets the picture YouTube already has for the video.
@@ -30,6 +38,13 @@ export function getThumbnail(recipe) {
 
   if (videoId === "") return "";
   return "https://i.ytimg.com/vi/" + videoId + "/hqdefault.jpg";
+}
+
+// Picks one thing from a list by chance.
+// Math.random() gives a number from 0 up to 1, so this gives a position in the list.
+export function pickRandom(list) {
+  const position = Math.floor(Math.random() * list.length);
+  return list[position];
 }
 
 // Finds the one ingredient that would unlock the most recipes

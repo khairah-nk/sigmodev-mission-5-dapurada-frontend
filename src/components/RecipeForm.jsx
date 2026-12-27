@@ -2,18 +2,33 @@ import { useState } from "react";
 import Button from "react-bootstrap/Button";
 import Form from "react-bootstrap/Form";
 import Modal from "react-bootstrap/Modal";
-import { CATEGORIES } from "../categories";
+import { AGES, CATEGORIES } from "../categories";
 import { INGREDIENTS } from "../ingredients";
+
+// An empty box means "not known", which the database saves as null
+function toText(value) {
+  if (value === null || value === undefined) return "";
+  return String(value);
+}
+
+function toNumber(text) {
+  if (text === "") return null;
+  return Number(text);
+}
 
 // One form for both adding and editing.
 // When adding, recipe is an empty object, so every input starts empty.
 function RecipeForm({ recipe, onSave, onClose }) {
   const [name, setName] = useState(recipe.name || "");
   const [category, setCategory] = useState(recipe.category || "");
+  const [age, setAge] = useState(recipe.age || "");
   const [chef, setChef] = useState(recipe.chef || "");
   const [ingredients, setIngredients] = useState(recipe.ingredients || []);
   const [instructions, setInstructions] = useState(recipe.instructions || "");
   const [videoUrl, setVideoUrl] = useState(recipe.video_url || "");
+  const [calories, setCalories] = useState(toText(recipe.calories));
+  const [protein, setProtein] = useState(toText(recipe.protein));
+  const [iron, setIron] = useState(toText(recipe.iron));
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
 
@@ -36,6 +51,10 @@ function RecipeForm({ recipe, onSave, onClose }) {
       setError("Please choose a category.");
       return;
     }
+    if (age === "") {
+      setError("Please choose an age.");
+      return;
+    }
     if (ingredients.length === 0) {
       setError("Please choose at least one ingredient.");
       return;
@@ -48,10 +67,14 @@ function RecipeForm({ recipe, onSave, onClose }) {
       await onSave({
         name: name.trim(),
         category: category,
+        age: age,
         chef: chef,
         ingredients: ingredients,
         instructions: instructions,
         video_url: videoUrl.trim(),
+        calories: toNumber(calories),
+        protein: toNumber(protein),
+        iron: toNumber(iron),
       });
     } catch (err) {
       // The form stays open, so nothing typed is lost
@@ -83,8 +106,18 @@ function RecipeForm({ recipe, onSave, onClose }) {
             </Form.Select>
           </Form.Group>
 
+          <Form.Group className="mb-3" controlId="age">
+            <Form.Label>Age</Form.Label>
+            <Form.Select value={age} onChange={(event) => setAge(event.target.value)}>
+              <option value="">Choose an age</option>
+              {AGES.map((name) => (
+                <option key={name} value={name}>{name}</option>
+              ))}
+            </Form.Select>
+          </Form.Group>
+
           <Form.Group className="mb-3" controlId="chef">
-            <Form.Label>Chef (optional)</Form.Label>
+            <Form.Label>Recipe by (optional)</Form.Label>
             <Form.Control value={chef} onChange={(event) => setChef(event.target.value)} />
           </Form.Group>
 
@@ -100,6 +133,42 @@ function RecipeForm({ recipe, onSave, onClose }) {
                 onChange={() => toggleIngredient(item)}
               />
             ))}
+          </fieldset>
+
+          <fieldset className="mb-3">
+            <legend className="fs-6">Nutrition for one serving (optional)</legend>
+            <div className="row g-2 align-items-end">
+              <Form.Group className="col-4" controlId="calories">
+                <Form.Label>Calories</Form.Label>
+                <Form.Control
+                  type="number"
+                  min="0"
+                  step="any"
+                  value={calories}
+                  onChange={(event) => setCalories(event.target.value)}
+                />
+              </Form.Group>
+              <Form.Group className="col-4" controlId="protein">
+                <Form.Label>Protein (g)</Form.Label>
+                <Form.Control
+                  type="number"
+                  min="0"
+                  step="any"
+                  value={protein}
+                  onChange={(event) => setProtein(event.target.value)}
+                />
+              </Form.Group>
+              <Form.Group className="col-4" controlId="iron">
+                <Form.Label>Iron (mg)</Form.Label>
+                <Form.Control
+                  type="number"
+                  min="0"
+                  step="any"
+                  value={iron}
+                  onChange={(event) => setIron(event.target.value)}
+                />
+              </Form.Group>
+            </div>
           </fieldset>
 
           <Form.Group className="mb-3" controlId="instructions">
