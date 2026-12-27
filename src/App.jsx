@@ -28,6 +28,7 @@ function App() {
   const [message, setMessage] = useState("");
   const [age, setAge] = useState(""); // "" shows every age
   const [category, setCategory] = useState(""); // "" shows every category
+  const [isAdmin, setIsAdmin] = useState(false); // true shows Edit and Delete
   const [selectedId, setSelectedId] = useState(null); // recipe open in the details pop-up
   const [formRecipe, setFormRecipe] = useState(null); // null = closed, {} = adding, recipe = editing
 
@@ -175,6 +176,7 @@ function App() {
         <RecipeCard
           recipe={recipe}
           missing={missing}
+          isAdmin={isAdmin}
           onView={() => setSelectedId(recipe.id)}
           onEdit={() => setFormRecipe(recipe)}
           onDelete={() => deleteRecipe(recipe)}
@@ -192,7 +194,9 @@ function App() {
         loaded={loaded}
         readyCount={readyRecipes.length}
         message={message}
+        isAdmin={isAdmin}
         onAgeChange={setAge}
+        onAdminChange={setIsAdmin}
         onAdd={() => setFormRecipe({})}
         onPick={pickRecipe}
       />

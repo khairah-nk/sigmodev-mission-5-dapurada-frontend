@@ -3,13 +3,32 @@ import Form from "react-bootstrap/Form";
 import { AGES } from "../utils/categories";
 
 // The orange part at the top of the page
-function Header({ age, loaded, readyCount, message, onAgeChange, onAdd, onPick }) {
+function Header({
+  age,
+  loaded,
+  readyCount,
+  message,
+  isAdmin,
+  onAgeChange,
+  onAdminChange,
+  onAdd,
+  onPick,
+}) {
   return (
     <header className="hero py-4">
       <div className="container">
         <div className="d-flex justify-content-between align-items-center mb-5">
           <div className="logo fs-3">Dapur<span>Ada</span></div>
-          <Button variant="light" onClick={onAdd}>Add recipe</Button>
+          <div className="d-flex align-items-center gap-3">
+            <Form.Check
+              type="switch"
+              id="admin-switch"
+              label="Admin"
+              checked={isAdmin}
+              onChange={(event) => onAdminChange(event.target.checked)}
+            />
+            <Button variant="light" onClick={onAdd}>Add recipe</Button>
+          </div>
         </div>
 
         <div className="row align-items-center">

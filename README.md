@@ -16,6 +16,7 @@ Built with React, Vite and React Bootstrap.
 - Add, view, edit and delete recipes
 - Choose your child's age, and see only recipes for that age
 - See estimated calories, protein and iron, and common allergens
+- Turn on the Admin switch to show the Edit and Delete buttons. It only hides buttons and is not a login.
 - Give each recipe a category, and show one category at a time
 - Send missing ingredients to a grocery list. Press **Bought** to move them to your kitchen.
 - Press **Pick for me** when you can't decide

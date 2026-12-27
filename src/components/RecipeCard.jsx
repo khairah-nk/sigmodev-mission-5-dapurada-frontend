@@ -3,7 +3,7 @@ import Card from "react-bootstrap/Card";
 import { getAllergens, getDrawing, getThumbnail } from "../utils/helpers";
 import Nutrition from "./Nutrition";
 
-function RecipeCard({ recipe, missing, onView, onEdit, onDelete, onCooked, onAddMissing }) {
+function RecipeCard({ recipe, missing, isAdmin, onView, onEdit, onDelete, onCooked, onAddMissing }) {
   const ready = missing.length === 0;
   const allergens = getAllergens(recipe);
   const thumbnail = getThumbnail(recipe);
@@ -43,8 +43,12 @@ function RecipeCard({ recipe, missing, onView, onEdit, onDelete, onCooked, onAdd
             <Button variant="primary" onClick={onAddMissing}>Add to grocery list</Button>
           )}
           <Button variant="light" onClick={onView}>View</Button>
-          <Button variant="light" onClick={onEdit}>Edit</Button>
-          <Button variant="outline-danger" onClick={onDelete}>Delete</Button>
+          {isAdmin && (
+            <>
+              <Button variant="light" onClick={onEdit}>Edit</Button>
+              <Button variant="outline-danger" onClick={onDelete}>Delete</Button>
+            </>
+          )}
         </div>
       </Card.Body>
     </Card>
