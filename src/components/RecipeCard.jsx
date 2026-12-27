@@ -1,14 +1,19 @@
 import Button from "react-bootstrap/Button";
 import Card from "react-bootstrap/Card";
-import { getDrawing } from "../helpers";
+import { getDrawing, getThumbnail } from "../helpers";
 
 function RecipeCard({ recipe, missing, onView, onEdit, onDelete, onCooked, onAddMissing }) {
   const ready = missing.length === 0;
+  const thumbnail = getThumbnail(recipe);
 
   return (
     <Card className="h-100">
       <div className={ready ? "card-pic orange" : "card-pic"}>
-        <img src={getDrawing(recipe)} alt="" />
+        {thumbnail ? (
+          <img className="photo" src={thumbnail} alt={"Video of " + recipe.name} />
+        ) : (
+          <img src={getDrawing(recipe)} alt="" />
+        )}
       </div>
 
       <Card.Body className="d-flex flex-column">

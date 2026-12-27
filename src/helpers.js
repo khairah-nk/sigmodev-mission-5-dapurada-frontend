@@ -18,6 +18,20 @@ export function getDrawing(recipe) {
   return "/drawings/chilli.svg";
 }
 
+// Gets the picture YouTube already has for the video.
+// Returns "" if there is no YouTube link, so we can show a drawing instead.
+export function getThumbnail(recipe) {
+  const link = recipe.video_url || "";
+  let videoId = "";
+
+  // The video id comes after "watch?v=" or "youtu.be/"
+  if (link.includes("youtube.com/watch?v=")) videoId = link.split("watch?v=")[1].split("&")[0];
+  if (link.includes("youtu.be/")) videoId = link.split("youtu.be/")[1].split("?")[0];
+
+  if (videoId === "") return "";
+  return "https://i.ytimg.com/vi/" + videoId + "/hqdefault.jpg";
+}
+
 // Finds the one ingredient that would unlock the most recipes
 export function findBestBuy(recipes, items) {
   const counts = {};

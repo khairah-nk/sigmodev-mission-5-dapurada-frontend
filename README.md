@@ -31,4 +31,4 @@ Built with React, Vite and React Bootstrap.
 
 ## Recipe credits
 
-The starter recipes are from [Che Nom](https://www.youtube.com/@CheNom) and [Che Sayang Kitchen](https://www.youtube.com/@chesayangkitchen). Each one links to the original video. DapurAda is a student project and is not connected to them.
+The starter recipes are from [Che Nom](https://www.youtube.com/@CheNom) and [Che Sayang Kitchen](https://www.youtube.com/@chesayangkitchen). Each one links to the original video. Card pictures are the videos' own thumbnails, loaded from YouTube. They belong to the chefs. DapurAda is a student project and is not connected to them.
