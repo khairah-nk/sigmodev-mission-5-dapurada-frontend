@@ -26,8 +26,6 @@ function RecipeCard({ recipe, missing, isAdmin, onView, onEdit, onDelete, onCook
         ) : (
           <img src={getDrawing(recipe)} alt="" />
         )}
-
-        {cooked && <div className="cooked-icon" role="img" aria-label="Cooked">🔥</div>}
       </div>
 
       {ready ? (
@@ -49,6 +47,7 @@ function RecipeCard({ recipe, missing, isAdmin, onView, onEdit, onDelete, onCook
         <p>{allergens.length > 0 && "Common allergens: " + allergens.join(", ")}</p>
 
         <div className="mt-auto d-flex flex-wrap gap-2">
+          {cooked && <span className="cooked-label">🔥 Cooked</span>}
           {ready && !cooked && (
             <Button variant="primary" onClick={handleCooked} disabled={saving}>
               {saving ? "Saving..." : "I cooked this"}
