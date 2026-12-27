@@ -1,6 +1,6 @@
 # DapurAda
 
-**Masak apa yang ada.** Tell DapurAda what is in your kitchen, and it shows which recipes you can cook today.
+**Masak apa yang ada.** Tell DapurAda what is in your kitchen, and it shows which baby and toddler recipes you can cook today, for ages 6 months to 2 years.
 
 ![DapurAda home page](screenshot.png)
 
@@ -14,10 +14,12 @@ Built with React, Vite and React Bootstrap.
 
 - See which recipes are ready to cook, and what is missing from the others
 - Add, view, edit and delete recipes
+- Choose your child's age, and see only recipes for that age
+- See estimated calories, protein and iron, and common allergens
 - Give each recipe a category, and show one category at a time
 - Send missing ingredients to a grocery list. Press **Bought** to move them to your kitchen.
 - Press **Pick for me** when you can't decide
-- Earn a stamp for each recipe you cook, and level up from Budak dapur to Ketua dapur
+- Earn a stamp for each recipe you cook, and level up from Baru mula to Ketua dapur
 - See which one ingredient would unlock the most recipes
 
 ## Run it on your computer
@@ -31,4 +33,13 @@ Built with React, Vite and React Bootstrap.
 
 ## Recipe credits
 
-The starter recipes are from [Che Nom](https://www.youtube.com/@CheNom) and [Che Sayang Kitchen](https://www.youtube.com/@chesayangkitchen). Each one links to the original video. Card pictures are the videos' own thumbnails, loaded from YouTube. They belong to the chefs. DapurAda is a student project and is not connected to them.
+- **200 Resipi Baby Real Food** by JomEbook: 8 recipe ideas, with the steps written in our own words
+- [Ciera Sideri](https://www.youtube.com/@CieraSideri) and Amalina Mohd Daud: 1 baby recipe each
+- [Che Nom](https://www.youtube.com/@CheNom) and [Che Sayang Kitchen](https://www.youtube.com/@chesayangkitchen): 3 family recipes, which we adapted for toddlers
+- Card pictures are the videos' own thumbnails, loaded from YouTube. They belong to the creators.
+
+DapurAda is a student project and is not connected to them.
+
+## Please note
+
+Ages are only a guide, and nutrition numbers are estimates worked out from the amounts and typical USDA food values. This is not medical advice. Ask your doctor about allergies and feeding.
