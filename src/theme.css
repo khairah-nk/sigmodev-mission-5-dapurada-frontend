@@ -12,8 +12,8 @@
   --kicap: #262626;
   --muted: #625a52;
 
-  /* Daun: green, only for "ready to cook" */
-  --daun: #1b6b38;
+  /* Daun: soft mint green, only for "ready to cook" */
+  --daun: #c4ebc8;
 
   /* Santan: page background */
   --santan: #fff7ec;
@@ -201,12 +201,6 @@ h4,
 
 .status-ready {
   background: var(--daun);
-  color: white;
-}
-
-/* The heading above each group of recipes */
-.group-title.ready {
-  color: var(--daun);
 }
 
 /* Small ingredient label in the kitchen */

@@ -245,7 +245,7 @@ function App() {
 
             {readyRecipes.length > 0 && (
               <>
-                <h3 className="group-title ready mt-4 mb-3">
+                <h3 className="mt-4 mb-3">
                   <span className="me-2">✓</span>You can cook these now ({readyRecipes.length})
                 </h3>
                 <div className="row g-3">{readyRecipes.map(showCard)}</div>
@@ -254,7 +254,7 @@ function App() {
 
             {otherRecipes.length > 0 && (
               <>
-                <h3 className="group-title mt-5 mb-3">
+                <h3 className="mt-5 mb-3">
                   You need to buy something first ({otherRecipes.length})
                 </h3>
                 <div className="row g-3">{otherRecipes.map(showCard)}</div>
