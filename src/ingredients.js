@@ -7,6 +7,7 @@ export const INGREDIENTS = [
   "baby cereal",
   "banana",
   "beef",
+  "breadcrumbs",
   "broccoli",
   "butter",
   "cabbage",
@@ -43,6 +44,7 @@ export const INGREDIENTS = [
 // Ingredients that often cause allergies
 export const ALLERGENS = [
   "baby cereal",
+  "breadcrumbs",
   "butter",
   "cheese",
   "egg",
