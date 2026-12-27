@@ -17,8 +17,8 @@ function Header({
   return (
     <header className="hero py-4">
       <div className="container">
-        <div className="d-flex justify-content-between align-items-center mb-5">
-          <div className="logo fs-3">Dapur<span>Ada</span></div>
+        <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-5">
+          <div className="logo fs-3">AnakMakan<span>Apa</span></div>
           <div className="d-flex align-items-center gap-3">
             <Form.Check
               type="switch"
@@ -33,7 +33,7 @@ function Header({
 
         <div className="row align-items-center">
           <div className="col-md-8">
-            <h1>Anak makan apa hari ini?</h1>
+            <h1>Masak apa yang ada di dapur.</h1>
             <p className="fs-5 mt-3 mb-0">
               Baby and toddler food from what's in your kitchen. No added salt or sugar.
             </p>

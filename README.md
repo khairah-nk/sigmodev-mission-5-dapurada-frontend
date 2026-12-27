@@ -1,8 +1,8 @@
-# DapurAda
+# AnakMakanApa
 
-**Masak apa yang ada.** Tell DapurAda what is in your kitchen, and it shows which baby and toddler recipes you can cook today, for ages 6 months to 2 years.
+**Masak apa yang ada.** Tell AnakMakanApa what is in your kitchen, and it shows which baby and toddler recipes you can cook today, for ages 6 months to 2 years.
 
-![DapurAda home page](screenshot.png)
+![AnakMakanApa home page](screenshot.png)
 
 **Live website:** coming soon
 
@@ -46,7 +46,7 @@ Built with React, Vite and React Bootstrap.
 - Every recipe links to its video. The steps are written in our own words.
 - Card pictures are the videos' own thumbnails, loaded from YouTube. They belong to the creators.
 
-DapurAda is a student project and is not connected to them.
+AnakMakanApa is a student project and is not connected to them.
 
 ## Please note
 
