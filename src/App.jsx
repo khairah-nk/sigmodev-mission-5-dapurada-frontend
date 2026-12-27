@@ -160,13 +160,34 @@ function App() {
 
   // ---------- Things we can work out from the data ----------
 
-  const readyCount = shownRecipes.filter((recipe) => getMissing(recipe, items).length === 0).length;
   const bestBuy = findBestBuy(shownRecipes, items);
 
+  // Split the recipes into two groups: ready to cook, and missing something
+  const readyRecipes = shownRecipes.filter((recipe) => getMissing(recipe, items).length === 0);
+
   // Recipes with the fewest missing ingredients come first
-  const sortedRecipes = [...shownRecipes].sort(
-    (a, b) => getMissing(a, items).length - getMissing(b, items).length
-  );
+  const otherRecipes = shownRecipes
+    .filter((recipe) => getMissing(recipe, items).length > 0)
+    .sort((a, b) => getMissing(a, items).length - getMissing(b, items).length);
+
+  // Both groups use the same card
+  function showCard(recipe) {
+    const missing = getMissing(recipe, items);
+
+    return (
+      <div className="col-md-6 col-lg-4" key={recipe.id}>
+        <RecipeCard
+          recipe={recipe}
+          missing={missing}
+          onView={() => setSelectedId(recipe.id)}
+          onEdit={() => setFormRecipe(recipe)}
+          onDelete={() => deleteRecipe(recipe)}
+          onCooked={() => cookRecipe(recipe)}
+          onAddMissing={() => addToGroceries(missing)}
+        />
+      </div>
+    );
+  }
 
   return (
     <>
@@ -195,7 +216,7 @@ function App() {
                 ))}
               </Form.Select>
               {loaded && (
-                <p className="fs-5 mt-3 mb-0">Recipes you can cook right now: {readyCount}</p>
+                <p className="fs-5 mt-3 mb-0">Recipes you can cook right now: {readyRecipes.length}</p>
               )}
               <Button className="mt-3" variant="dark" size="lg" onClick={pickRecipe} disabled={!loaded}>
                 Pick for me
@@ -255,25 +276,23 @@ function App() {
               Ask your doctor.
             </p>
 
-            <div className="row g-3">
-              {sortedRecipes.map((recipe) => {
-                const missing = getMissing(recipe, items);
+            {readyRecipes.length > 0 && (
+              <>
+                <h3 className="group-title ready mt-4 mb-3">
+                  <span className="me-2">✓</span>You can cook these now ({readyRecipes.length})
+                </h3>
+                <div className="row g-3">{readyRecipes.map(showCard)}</div>
+              </>
+            )}
 
-                return (
-                  <div className="col-md-6 col-lg-4" key={recipe.id}>
-                    <RecipeCard
-                      recipe={recipe}
-                      missing={missing}
-                      onView={() => setSelectedId(recipe.id)}
-                      onEdit={() => setFormRecipe(recipe)}
-                      onDelete={() => deleteRecipe(recipe)}
-                      onCooked={() => cookRecipe(recipe)}
-                      onAddMissing={() => addToGroceries(missing)}
-                    />
-                  </div>
-                );
-              })}
-            </div>
+            {otherRecipes.length > 0 && (
+              <>
+                <h3 className="group-title mt-5 mb-3">
+                  You need to buy something first ({otherRecipes.length})
+                </h3>
+                <div className="row g-3">{otherRecipes.map(showCard)}</div>
+              </>
+            )}
           </>
         )}
       </main>

@@ -10,7 +10,7 @@ function RecipeCard({ recipe, missing, onView, onEdit, onDelete, onCooked, onAdd
 
   return (
     <Card className="h-100">
-      <div className={ready ? "card-pic orange" : "card-pic"}>
+      <div className={ready ? "card-pic orange" : "card-pic faded"}>
         {thumbnail ? (
           <img className="photo" src={thumbnail} alt={"Video of " + recipe.name} />
         ) : (
@@ -18,17 +18,18 @@ function RecipeCard({ recipe, missing, onView, onEdit, onDelete, onCooked, onAdd
         )}
       </div>
 
+      {ready ? (
+        <div className="status status-ready"><span className="me-2">✓</span>Ready to cook</div>
+      ) : (
+        <div className="status">Missing: {missing.join(", ")}</div>
+      )}
+
       <Card.Body className="d-flex flex-column">
-        <div className="d-flex flex-wrap gap-1">
+        <div>
           <span className="tag tag-age">{recipe.age}</span>
-          {ready ? (
-            <span className="tag tag-ready">Ready to cook</span>
-          ) : (
-            <span className="tag tag-need">Need {missing.join(", ")}</span>
-          )}
         </div>
 
-        <h3 className="fs-4 mt-2 mb-1">{recipe.name}</h3>
+        <h4 className="fs-4 mt-2 mb-1">{recipe.name}</h4>
         {recipe.chef && <p className="mb-1">By {recipe.chef}</p>}
         <p className="mb-1">Category: {recipe.category}</p>
         <Nutrition recipe={recipe} />
