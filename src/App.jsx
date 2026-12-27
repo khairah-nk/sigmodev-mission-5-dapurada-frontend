@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
 import Alert from "react-bootstrap/Alert";
 import Button from "react-bootstrap/Button";
+import Form from "react-bootstrap/Form";
 import { sendRequest } from "./api";
+import { CATEGORIES } from "./categories";
 import { findBestBuy, getMissing } from "./helpers";
 import Kitchen from "./components/Kitchen";
 import RecipeCard from "./components/RecipeCard";
@@ -16,6 +18,7 @@ function App() {
   const [loaded, setLoaded] = useState(false);
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
+  const [category, setCategory] = useState(""); // "" shows every category
   const [selectedId, setSelectedId] = useState(null); // recipe open in the details pop-up
   const [formRecipe, setFormRecipe] = useState(null); // null = closed, {} = adding, recipe = editing
 
@@ -47,6 +50,7 @@ function App() {
     } else {
       const saved = await sendRequest("/recipes", "POST", values);
       setRecipes([saved, ...recipes]);
+      setCategory(""); // show everything, so the new recipe is not hidden
     }
     setFormRecipe(null);
   }
@@ -151,8 +155,13 @@ function App() {
   const readyCount = recipes.filter((recipe) => getMissing(recipe, items).length === 0).length;
   const bestBuy = findBestBuy(recipes, items);
 
+  // Show only the chosen category
+  const shownRecipes = recipes.filter(
+    (recipe) => category === "" || recipe.category === category
+  );
+
   // Recipes with the fewest missing ingredients come first
-  const sortedRecipes = [...recipes].sort(
+  const sortedRecipes = [...shownRecipes].sort(
     (a, b) => getMissing(a, items).length - getMissing(b, items).length
   );
 
@@ -197,13 +206,30 @@ function App() {
               onRemove={removeItem}
             />
 
-            <h2 className="mt-5 mb-3">Recipes</h2>
+            <div className="d-flex flex-wrap gap-2 justify-content-between align-items-center mt-5 mb-3">
+              <h2 className="mb-0">Recipes</h2>
+              <Form.Select
+                className="w-auto"
+                aria-label="Filter by category"
+                value={category}
+                onChange={(event) => setCategory(event.target.value)}
+              >
+                <option value="">All categories</option>
+                {CATEGORIES.map((name) => (
+                  <option key={name} value={name}>{name}</option>
+                ))}
+              </Form.Select>
+            </div>
 
             {recipes.length === 0 && (
               <>
                 <p>No recipes yet. Add your first recipe.</p>
                 <Button variant="primary" onClick={() => setFormRecipe({})}>Add recipe</Button>
               </>
+            )}
+
+            {recipes.length > 0 && shownRecipes.length === 0 && (
+              <p>No recipes in this category yet.</p>
             )}
 
             <div className="row g-3">

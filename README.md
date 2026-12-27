@@ -14,6 +14,7 @@ Built with React, Vite and React Bootstrap.
 
 - See which recipes are ready to cook, and what is missing from the others
 - Add, view, edit and delete recipes
+- Give each recipe a category, and show one category at a time
 - Send missing ingredients to a grocery list. Press **Bought** to move them to your kitchen.
 - Press **Pick for me** when you can't decide
 - Earn a stamp for each recipe you cook, and level up from Budak dapur to Ketua dapur

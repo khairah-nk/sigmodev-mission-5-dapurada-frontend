@@ -22,6 +22,7 @@ function RecipeCard({ recipe, missing, onView, onEdit, onDelete, onCooked, onAdd
 
         <h3 className="fs-4 mt-2 mb-1">{recipe.name}</h3>
         {recipe.chef && <p className="mb-1">By {recipe.chef}</p>}
+        <p className="mb-1">Category: {recipe.category}</p>
         <p>{recipe.ingredients.join(", ")}</p>
 
         <div className="mt-auto d-flex flex-wrap gap-2">

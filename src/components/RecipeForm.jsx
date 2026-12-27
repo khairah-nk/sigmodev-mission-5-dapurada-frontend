@@ -2,12 +2,14 @@ import { useState } from "react";
 import Button from "react-bootstrap/Button";
 import Form from "react-bootstrap/Form";
 import Modal from "react-bootstrap/Modal";
+import { CATEGORIES } from "../categories";
 import { INGREDIENTS } from "../ingredients";
 
 // One form for both adding and editing.
 // When adding, recipe is an empty object, so every input starts empty.
 function RecipeForm({ recipe, onSave, onClose }) {
   const [name, setName] = useState(recipe.name || "");
+  const [category, setCategory] = useState(recipe.category || "");
   const [chef, setChef] = useState(recipe.chef || "");
   const [ingredients, setIngredients] = useState(recipe.ingredients || []);
   const [instructions, setInstructions] = useState(recipe.instructions || "");
@@ -30,6 +32,10 @@ function RecipeForm({ recipe, onSave, onClose }) {
       setError("Please enter a recipe name.");
       return;
     }
+    if (category === "") {
+      setError("Please choose a category.");
+      return;
+    }
     if (ingredients.length === 0) {
       setError("Please choose at least one ingredient.");
       return;
@@ -41,6 +47,7 @@ function RecipeForm({ recipe, onSave, onClose }) {
     try {
       await onSave({
         name: name.trim(),
+        category: category,
         chef: chef,
         ingredients: ingredients,
         instructions: instructions,
@@ -64,6 +71,16 @@ function RecipeForm({ recipe, onSave, onClose }) {
           <Form.Group className="mb-3" controlId="name">
             <Form.Label>Recipe name</Form.Label>
             <Form.Control value={name} onChange={(event) => setName(event.target.value)} />
+          </Form.Group>
+
+          <Form.Group className="mb-3" controlId="category">
+            <Form.Label>Category</Form.Label>
+            <Form.Select value={category} onChange={(event) => setCategory(event.target.value)}>
+              <option value="">Choose a category</option>
+              {CATEGORIES.map((name) => (
+                <option key={name} value={name}>{name}</option>
+              ))}
+            </Form.Select>
           </Form.Group>
 
           <Form.Group className="mb-3" controlId="chef">

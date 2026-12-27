@@ -32,7 +32,8 @@ function RecipeDetails({ id, onClose }) {
 
         {recipe && (
           <>
-            {recipe.chef && <p>By {recipe.chef}</p>}
+            {recipe.chef && <p className="mb-1">By {recipe.chef}</p>}
+            <p>Category: {recipe.category}</p>
 
             <h3 className="fs-5">Ingredients</h3>
             <p>{recipe.ingredients.join(", ")}</p>
