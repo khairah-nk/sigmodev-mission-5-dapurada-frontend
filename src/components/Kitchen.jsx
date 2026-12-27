@@ -12,7 +12,7 @@ function Kitchen({ items, onAdd, onBought, onRemove }) {
 
   // Only offer ingredients that are not in the kitchen yet
   const kitchenNames = kitchen.map((item) => item.name);
-  const options = INGREDIENTS.filter((name) => !kitchenNames.includes(name));
+  const options = INGREDIENTS.filter((item) => !kitchenNames.includes(item.name));
 
   function handleSubmit(event) {
     event.preventDefault();
@@ -35,8 +35,8 @@ function Kitchen({ items, onAdd, onBought, onRemove }) {
                 onChange={(event) => setChoice(event.target.value)}
               >
                 <option value="">Choose an ingredient</option>
-                {options.map((name) => (
-                  <option key={name} value={name}>{name}</option>
+                {options.map((item) => (
+                  <option key={item.name} value={item.name}>{item.name}</option>
                 ))}
               </Form.Select>
               <Button variant="primary" type="submit">Add</Button>

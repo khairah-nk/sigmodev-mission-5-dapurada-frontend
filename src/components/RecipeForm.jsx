@@ -126,11 +126,11 @@ function RecipeForm({ recipe, onSave, onClose }) {
             {INGREDIENTS.map((item) => (
               <Form.Check
                 inline
-                key={item}
-                id={"ingredient-" + item}
-                label={item}
-                checked={ingredients.includes(item)}
-                onChange={() => toggleIngredient(item)}
+                key={item.name}
+                id={"ingredient-" + item.name}
+                label={item.name}
+                checked={ingredients.includes(item.name)}
+                onChange={() => toggleIngredient(item.name)}
               />
             ))}
           </fieldset>

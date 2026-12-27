@@ -1,4 +1,4 @@
-import { ALLERGENS } from "./ingredients";
+import { INGREDIENTS } from "./ingredients";
 
 // Gives the ingredients of a recipe that are not in the kitchen
 export function getMissing(recipe, items) {
@@ -42,7 +42,8 @@ export function getDrawing(recipe) {
 
 // Gives the ingredients that often cause allergies
 export function getAllergens(recipe) {
-  return recipe.ingredients.filter((name) => ALLERGENS.includes(name));
+  const allergens = INGREDIENTS.filter((item) => item.allergen).map((item) => item.name);
+  return recipe.ingredients.filter((name) => allergens.includes(name));
 }
 
 // Gets the picture YouTube already has for the video.
