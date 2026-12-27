@@ -36,17 +36,26 @@ function Header({
             <p className="fs-5 mt-3 mb-0">
               Baby and toddler food from what's in your kitchen. No added salt or sugar.
             </p>
-            <Form.Select
-              className="w-auto mt-3"
-              aria-label="How old is your child?"
-              value={age}
-              onChange={(event) => onAgeChange(event.target.value)}
-            >
-              <option value="">How old is your child?</option>
+            {/* The chosen age is dark, the others are white */}
+            <div className="d-flex flex-wrap gap-2 mt-3" role="group" aria-label="Child's age">
+              <Button
+                variant={age === "" ? "dark" : "light"}
+                aria-pressed={age === ""}
+                onClick={() => onAgeChange("")}
+              >
+                All ages
+              </Button>
               {AGES.map((name) => (
-                <option key={name} value={name}>{name}</option>
+                <Button
+                  key={name}
+                  variant={age === name ? "dark" : "light"}
+                  aria-pressed={age === name}
+                  onClick={() => onAgeChange(name)}
+                >
+                  {name}
+                </Button>
               ))}
-            </Form.Select>
+            </div>
             <Button className="mt-3" variant="dark" size="lg" onClick={onPick} disabled={!loaded}>
               Pick for me
             </Button>
