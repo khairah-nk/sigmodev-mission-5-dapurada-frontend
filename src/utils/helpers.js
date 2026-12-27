@@ -1,5 +1,3 @@
-import { INGREDIENTS } from "./ingredients";
-
 // Gives the ingredients of a recipe that are not in the kitchen
 export function getMissing(recipe, items) {
   const kitchen = items
@@ -38,12 +36,6 @@ export function getDrawing(recipe) {
   if (list.includes("egg")) return "/drawings/egg.svg";
   if (list.includes("carrot")) return "/drawings/carrot.svg";
   return "/drawings/bowl.svg";
-}
-
-// Gives the ingredients that often cause allergies
-export function getAllergens(recipe) {
-  const allergens = INGREDIENTS.filter((item) => item.allergen).map((item) => item.name);
-  return recipe.ingredients.filter((name) => allergens.includes(name));
 }
 
 // Gets the picture YouTube already has for the video.

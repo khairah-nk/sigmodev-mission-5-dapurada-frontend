@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import Modal from "react-bootstrap/Modal";
 import { sendRequest } from "../services/api";
-import { getAllergens } from "../utils/helpers";
 import Nutrition from "./Nutrition";
 
 function RecipeDetails({ id, onClose }) {
@@ -41,9 +40,6 @@ function RecipeDetails({ id, onClose }) {
 
             <h3 className="fs-5 mt-3">Ingredients</h3>
             <p>{recipe.ingredients.join(", ")}</p>
-            {getAllergens(recipe).length > 0 && (
-              <p>Common allergens: {getAllergens(recipe).join(", ")}</p>
-            )}
 
             {recipe.instructions && (
               <>

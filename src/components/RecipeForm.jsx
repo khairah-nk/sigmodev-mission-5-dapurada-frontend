@@ -123,14 +123,14 @@ function RecipeForm({ recipe, onSave, onClose }) {
 
           <fieldset className="mb-3">
             <legend className="fs-6">Ingredients</legend>
-            {INGREDIENTS.map((item) => (
+            {INGREDIENTS.map((name) => (
               <Form.Check
                 inline
-                key={item.name}
-                id={"ingredient-" + item.name}
-                label={item.name}
-                checked={ingredients.includes(item.name)}
-                onChange={() => toggleIngredient(item.name)}
+                key={name}
+                id={"ingredient-" + name}
+                label={name}
+                checked={ingredients.includes(name)}
+                onChange={() => toggleIngredient(name)}
               />
             ))}
           </fieldset>

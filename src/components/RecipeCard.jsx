@@ -1,14 +1,13 @@
 import { useState } from "react";
 import Button from "react-bootstrap/Button";
 import Card from "react-bootstrap/Card";
-import { getAllergens, getDrawing, getThumbnail } from "../utils/helpers";
+import { getDrawing, getThumbnail } from "../utils/helpers";
 import Nutrition from "./Nutrition";
 
 function RecipeCard({ recipe, missing, isAdmin, onView, onEdit, onDelete, onCooked, onAddMissing }) {
   const [saving, setSaving] = useState(false);
   const cooked = recipe.times_cooked > 0;
   const ready = missing.length === 0;
-  const allergens = getAllergens(recipe);
   const thumbnail = getThumbnail(recipe);
 
   // Turn the button off while saving, so a double click only counts once
@@ -43,8 +42,7 @@ function RecipeCard({ recipe, missing, isAdmin, onView, onEdit, onDelete, onCook
         {recipe.chef && <p className="mb-1">By {recipe.chef}</p>}
         <p className="mb-1">Category: {recipe.category}</p>
         <Nutrition recipe={recipe} />
-        <p className="mb-1">{recipe.ingredients.join(", ")}</p>
-        <p>{allergens.length > 0 && "Common allergens: " + allergens.join(", ")}</p>
+        <p>{recipe.ingredients.join(", ")}</p>
 
         <div className="mt-auto d-flex flex-wrap gap-2">
           {cooked && <span className="cooked-label">🔥 Cooked</span>}
