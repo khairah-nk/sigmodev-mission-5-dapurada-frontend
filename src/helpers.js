@@ -9,6 +9,25 @@ export function getMissing(recipe, items) {
   return recipe.ingredients.filter((name) => !kitchen.includes(name));
 }
 
+// Gives only the recipes for the chosen age and category. "" means show all.
+export function filterRecipes(recipes, age, category) {
+  return recipes
+    .filter((recipe) => age === "" || recipe.age === age)
+    .filter((recipe) => category === "" || recipe.category === category);
+}
+
+// Gives the recipes you can cook now
+export function getReadyRecipes(recipes, items) {
+  return recipes.filter((recipe) => getMissing(recipe, items).length === 0);
+}
+
+// Gives the recipes that are missing something. The fewest missing come first.
+export function getOtherRecipes(recipes, items) {
+  return recipes
+    .filter((recipe) => getMissing(recipe, items).length > 0)
+    .sort((a, b) => getMissing(a, items).length - getMissing(b, items).length);
+}
+
 // Chooses a drawing that suits the recipe
 export function getDrawing(recipe) {
   const list = recipe.ingredients;

@@ -4,7 +4,14 @@ import Button from "react-bootstrap/Button";
 import Form from "react-bootstrap/Form";
 import { sendRequest } from "./api";
 import { CATEGORIES } from "./categories";
-import { findBestBuy, getMissing, pickRandom } from "./helpers";
+import {
+  filterRecipes,
+  findBestBuy,
+  getMissing,
+  getOtherRecipes,
+  getReadyRecipes,
+  pickRandom,
+} from "./helpers";
 import Header from "./components/Header";
 import Kitchen from "./components/Kitchen";
 import RecipeCard from "./components/RecipeCard";
@@ -24,10 +31,11 @@ function App() {
   const [selectedId, setSelectedId] = useState(null); // recipe open in the details pop-up
   const [formRecipe, setFormRecipe] = useState(null); // null = closed, {} = adding, recipe = editing
 
-  // Show only the chosen age and category
-  const shownRecipes = recipes
-    .filter((recipe) => age === "" || recipe.age === age)
-    .filter((recipe) => category === "" || recipe.category === category);
+  // Things we can work out from the data. The functions are in helpers.js.
+  const shownRecipes = filterRecipes(recipes, age, category);
+  const readyRecipes = getReadyRecipes(shownRecipes, items);
+  const otherRecipes = getOtherRecipes(shownRecipes, items);
+  const bestBuy = findBestBuy(shownRecipes, items);
 
   // Load everything once, when the page opens
   useEffect(() => {
@@ -87,15 +95,12 @@ function App() {
   }
 
   function pickRecipe() {
-    // Only pick from the chosen age and category
-    const ready = shownRecipes.filter((recipe) => getMissing(recipe, items).length === 0);
-
-    if (ready.length === 0) {
+    if (readyRecipes.length === 0) {
       setMessage("Nothing is ready here. Add what's in your kitchen, or change the age or category.");
       return;
     }
 
-    const random = pickRandom(ready);
+    const random = pickRandom(readyRecipes);
     setMessage("Cook " + random.name + "!");
   }
 
@@ -159,19 +164,9 @@ function App() {
     }
   }
 
-  // ---------- Things we can work out from the data ----------
+  // ---------- What the page shows ----------
 
-  const bestBuy = findBestBuy(shownRecipes, items);
-
-  // Split the recipes into two groups: ready to cook, and missing something
-  const readyRecipes = shownRecipes.filter((recipe) => getMissing(recipe, items).length === 0);
-
-  // Recipes with the fewest missing ingredients come first
-  const otherRecipes = shownRecipes
-    .filter((recipe) => getMissing(recipe, items).length > 0)
-    .sort((a, b) => getMissing(a, items).length - getMissing(b, items).length);
-
-  // Both groups use the same card
+  // Both groups of recipes use the same card
   function showCard(recipe) {
     const missing = getMissing(recipe, items);
 
