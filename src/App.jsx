@@ -1,203 +1,260 @@
 import { useEffect, useState } from "react";
-
-// Replace these URLs with your own API endpoints
-const API = {
-  recipes: "https://your-api.com/recipes",
-  recipeById: "https://your-api.com/recipes/1",
-  createRecipe: "https://your-api.com/recipes",
-
-  users: "https://your-api.com/users",
-  createUser: "https://your-api.com/users",
-
-  categories: "https://your-api.com/categories",
-};
-
-function Recipes() {
-  const [recipes, setRecipes] = useState([]);
-
-  useEffect(() => {
-    fetch(API.recipes)
-      .then((response) => response.json())
-      .then((data) => setRecipes(data));
-  }, []);
-
-  return (
-    <section>
-      <h2>Recipes</h2>
-
-      {recipes.map((recipe) => (
-        <article key={recipe.id}>
-          <h3>{recipe.name}</h3>
-          <p>{recipe.ingredients}</p>
-          <p>{recipe.instructions}</p>
-          <small>
-            Author: {recipe.author} | Category: {recipe.category}
-          </small>
-        </article>
-      ))}
-    </section>
-  );
-}
-
-function AddRecipe() {
-  const [name, setName] = useState("");
-  const [ingredients, setIngredients] = useState("");
-  const [instructions, setInstructions] = useState("");
-
-  async function handleSubmit(event) {
-    event.preventDefault();
-
-    await fetch(API.createRecipe, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        name,
-        ingredients,
-        instructions,
-      }),
-    });
-
-    setName("");
-    setIngredients("");
-    setInstructions("");
-
-    alert("Recipe added!");
-  }
-
-  return (
-    <section>
-      <h2>Add Recipe</h2>
-
-      <form onSubmit={handleSubmit}>
-        <input
-          placeholder="Recipe name"
-          value={name}
-          onChange={(event) => setName(event.target.value)}
-        />
-
-        <textarea
-          placeholder="Ingredients"
-          value={ingredients}
-          onChange={(event) => setIngredients(event.target.value)}
-        />
-
-        <textarea
-          placeholder="Instructions"
-          value={instructions}
-          onChange={(event) => setInstructions(event.target.value)}
-        />
-
-        <button type="submit">Add Recipe</button>
-      </form>
-    </section>
-  );
-}
-
-function Users() {
-  const [users, setUsers] = useState([]);
-
-  useEffect(() => {
-    fetch(API.users)
-      .then((response) => response.json())
-      .then((data) => setUsers(data));
-  }, []);
-
-  return (
-    <section>
-      <h2>Users</h2>
-
-      {users.map((user) => (
-        <p key={user.id}>
-          {user.name} - {user.email}
-        </p>
-      ))}
-    </section>
-  );
-}
-
-function AddUser() {
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-
-  async function handleSubmit(event) {
-    event.preventDefault();
-
-    await fetch(API.createUser, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        name,
-        email,
-      }),
-    });
-
-    setName("");
-    setEmail("");
-
-    alert("User added!");
-  }
-
-  return (
-    <section>
-      <h2>Add User</h2>
-
-      <form onSubmit={handleSubmit}>
-        <input
-          placeholder="Name"
-          value={name}
-          onChange={(event) => setName(event.target.value)}
-        />
-
-        <input
-          placeholder="Email"
-          value={email}
-          onChange={(event) => setEmail(event.target.value)}
-        />
-
-        <button type="submit">Add User</button>
-      </form>
-    </section>
-  );
-}
-
-function Categories() {
-  const [categories, setCategories] = useState([]);
-
-  useEffect(() => {
-    fetch(API.categories)
-      .then((response) => response.json())
-      .then((data) => setCategories(data));
-  }, []);
-
-  return (
-    <section>
-      <h2>Categories</h2>
-
-      {categories.map((category) => (
-        <p key={category.id}>{category.name}</p>
-      ))}
-    </section>
-  );
-}
+import Alert from "react-bootstrap/Alert";
+import Button from "react-bootstrap/Button";
+import { sendRequest } from "./api";
+import { findBestBuy, getMissing } from "./helpers";
+import Kitchen from "./components/Kitchen";
+import RecipeCard from "./components/RecipeCard";
+import RecipeDetails from "./components/RecipeDetails";
+import RecipeForm from "./components/RecipeForm";
+import Stamps from "./components/Stamps";
 
 function App() {
+  const [recipes, setRecipes] = useState([]);
+  const [items, setItems] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [loaded, setLoaded] = useState(false);
+  const [error, setError] = useState("");
+  const [message, setMessage] = useState("");
+  const [selectedId, setSelectedId] = useState(null); // recipe open in the details pop-up
+  const [formRecipe, setFormRecipe] = useState(null); // null = closed, {} = adding, recipe = editing
+
+  // Load everything once, when the page opens
+  useEffect(() => {
+    async function loadData() {
+      try {
+        const recipeData = await sendRequest("/recipes", "GET");
+        const itemData = await sendRequest("/items", "GET");
+        setRecipes(recipeData);
+        setItems(itemData);
+        setLoaded(true);
+      } catch (err) {
+        setError(err.message);
+      }
+      setLoading(false);
+    }
+
+    loadData();
+  }, []);
+
+  // ---------- Recipes ----------
+
+  // The form shows the error itself if this fails
+  async function saveRecipe(values) {
+    if (formRecipe.id) {
+      const saved = await sendRequest("/recipes/" + formRecipe.id, "PATCH", values);
+      setRecipes(recipes.map((recipe) => (recipe.id === saved.id ? saved : recipe)));
+    } else {
+      const saved = await sendRequest("/recipes", "POST", values);
+      setRecipes([saved, ...recipes]);
+    }
+    setFormRecipe(null);
+  }
+
+  async function deleteRecipe(recipe) {
+    if (!window.confirm("Delete " + recipe.name + "?")) return;
+
+    try {
+      await sendRequest("/recipes/" + recipe.id, "DELETE");
+      setRecipes(recipes.filter((other) => other.id !== recipe.id));
+      setError("");
+    } catch (err) {
+      setError(err.message);
+    }
+  }
+
+  async function cookRecipe(recipe) {
+    try {
+      const saved = await sendRequest("/recipes/" + recipe.id + "/cooked", "PATCH");
+      setRecipes(recipes.map((other) => (other.id === saved.id ? saved : other)));
+      setMessage("Sedap! You cooked " + recipe.name + ".");
+      setError("");
+    } catch (err) {
+      setError(err.message);
+    }
+  }
+
+  function pickRecipe() {
+    const ready = recipes.filter((recipe) => getMissing(recipe, items).length === 0);
+
+    if (ready.length === 0) {
+      setMessage("Nothing is ready yet. Add what's in your kitchen first.");
+      return;
+    }
+
+    const random = ready[Math.floor(Math.random() * ready.length)];
+    setMessage("Cook " + random.name + "!");
+  }
+
+  // ---------- Kitchen and grocery list ----------
+
+  async function changeStatus(item, status) {
+    try {
+      const saved = await sendRequest("/items/" + item.id, "PATCH", { status: status });
+      setItems(items.map((other) => (other.id === saved.id ? saved : other)));
+      setError("");
+    } catch (err) {
+      setError(err.message);
+    }
+  }
+
+  async function addToKitchen(name) {
+    // If it is already on the grocery list, move it instead
+    const found = items.find((item) => item.name === name);
+    if (found) {
+      changeStatus(found, "have");
+      return;
+    }
+
+    try {
+      const saved = await sendRequest("/items", "POST", { name: name, status: "have" });
+      setItems([...items, saved]);
+      setError("");
+    } catch (err) {
+      setError(err.message);
+    }
+  }
+
+  async function addToGroceries(names) {
+    const newItems = [];
+
+    try {
+      // Add them one at a time, and skip any that are already on the list
+      for (const name of names) {
+        const found = items.find((item) => item.name === name);
+        if (!found) {
+          const saved = await sendRequest("/items", "POST", { name: name, status: "to_buy" });
+          newItems.push(saved);
+        }
+      }
+      setMessage("Your grocery list is ready.");
+      setError("");
+    } catch (err) {
+      setError(err.message);
+    }
+
+    setItems([...items, ...newItems]);
+  }
+
+  async function removeItem(item) {
+    try {
+      await sendRequest("/items/" + item.id, "DELETE");
+      setItems(items.filter((other) => other.id !== item.id));
+      setError("");
+    } catch (err) {
+      setError(err.message);
+    }
+  }
+
+  // ---------- Things we can work out from the data ----------
+
+  const readyCount = recipes.filter((recipe) => getMissing(recipe, items).length === 0).length;
+  const bestBuy = findBestBuy(recipes, items);
+
+  // Recipes with the fewest missing ingredients come first
+  const sortedRecipes = [...recipes].sort(
+    (a, b) => getMissing(a, items).length - getMissing(b, items).length
+  );
+
   return (
-    <main>
-      <h1>KitchenBase</h1>
-      <p>A simple recipe collection.</p>
+    <>
+      <header className="hero py-4">
+        <div className="container">
+          <div className="d-flex justify-content-between align-items-center mb-5">
+            <div className="logo fs-3">Dapur<span>Ada</span></div>
+            <Button variant="light" onClick={() => setFormRecipe({})}>Add recipe</Button>
+          </div>
 
-      <Recipes />
-      <AddRecipe />
+          <div className="row align-items-center">
+            <div className="col-md-8">
+              <h1>Masak apa hari ini?</h1>
+              {loaded && (
+                <p className="fs-5 mt-3 mb-0">Recipes you can cook right now: {readyCount}</p>
+              )}
+              <Button className="mt-3" variant="dark" size="lg" onClick={pickRecipe} disabled={!loaded}>
+                Pick for me
+              </Button>
+              <p className="logo fs-3 mt-3 mb-0" aria-live="polite">{message}</p>
+            </div>
+            <div className="col-md-4 text-center mt-4">
+              <img src="/drawings/egg.svg" alt="" width="130" />
+              <img src="/drawings/chilli.svg" alt="" width="100" />
+            </div>
+          </div>
+        </div>
+      </header>
 
-      <Users />
-      <AddUser />
+      <main className="container py-4">
+        {error && <Alert variant="danger">{error}</Alert>}
+        {loading && <p>Loading recipes...</p>}
 
-      <Categories />
-    </main>
+        {loaded && (
+          <>
+            <Kitchen
+              items={items}
+              onAdd={addToKitchen}
+              onBought={(item) => changeStatus(item, "have")}
+              onRemove={removeItem}
+            />
+
+            <h2 className="mt-5 mb-3">Recipes</h2>
+
+            {recipes.length === 0 && (
+              <>
+                <p>No recipes yet. Add your first recipe.</p>
+                <Button variant="primary" onClick={() => setFormRecipe({})}>Add recipe</Button>
+              </>
+            )}
+
+            <div className="row g-3">
+              {sortedRecipes.map((recipe) => {
+                const missing = getMissing(recipe, items);
+
+                return (
+                  <div className="col-md-6 col-lg-4" key={recipe.id}>
+                    <RecipeCard
+                      recipe={recipe}
+                      missing={missing}
+                      onView={() => setSelectedId(recipe.id)}
+                      onEdit={() => setFormRecipe(recipe)}
+                      onDelete={() => deleteRecipe(recipe)}
+                      onCooked={() => cookRecipe(recipe)}
+                      onAddMissing={() => addToGroceries(missing)}
+                    />
+                  </div>
+                );
+              })}
+            </div>
+          </>
+        )}
+      </main>
+
+      {bestBuy.name !== "" && (
+        <section className="strip py-4">
+          <div className="container d-flex flex-wrap gap-3 justify-content-between align-items-center">
+            <h2 className="mb-0">
+              Buy {bestBuy.name}.{" "}
+              <span>Unlock {bestBuy.count} {bestBuy.count === 1 ? "recipe" : "recipes"}.</span>
+            </h2>
+            <Button variant="primary" onClick={() => addToGroceries([bestBuy.name])}>
+              Add to grocery list
+            </Button>
+          </div>
+        </section>
+      )}
+
+      {recipes.length > 0 && (
+        <div className="container py-5">
+          <Stamps recipes={recipes} />
+        </div>
+      )}
+
+      {selectedId && <RecipeDetails id={selectedId} onClose={() => setSelectedId(null)} />}
+
+      {formRecipe && (
+        <RecipeForm recipe={formRecipe} onSave={saveRecipe} onClose={() => setFormRecipe(null)} />
+      )}
+    </>
   );
 }
 
