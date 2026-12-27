@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import Modal from "react-bootstrap/Modal";
-import { sendRequest } from "../api";
-import { getAllergens } from "../helpers";
+import { sendRequest } from "../services/api";
+import { getAllergens } from "../utils/helpers";
 import Nutrition from "./Nutrition";
 
 function RecipeDetails({ id, onClose }) {

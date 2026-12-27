@@ -1,6 +1,6 @@
 import Button from "react-bootstrap/Button";
 import Card from "react-bootstrap/Card";
-import { getAllergens, getDrawing, getThumbnail } from "../helpers";
+import { getAllergens, getDrawing, getThumbnail } from "../utils/helpers";
 import Nutrition from "./Nutrition";
 
 function RecipeCard({ recipe, missing, onView, onEdit, onDelete, onCooked, onAddMissing }) {

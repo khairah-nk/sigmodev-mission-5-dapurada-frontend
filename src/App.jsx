@@ -2,8 +2,8 @@ import { useEffect, useState } from "react";
 import Alert from "react-bootstrap/Alert";
 import Button from "react-bootstrap/Button";
 import Form from "react-bootstrap/Form";
-import { sendRequest } from "./api";
-import { CATEGORIES } from "./categories";
+import { sendRequest } from "./services/api";
+import { CATEGORIES } from "./utils/categories";
 import {
   filterRecipes,
   findBestBuy,
@@ -11,7 +11,7 @@ import {
   getOtherRecipes,
   getReadyRecipes,
   pickRandom,
-} from "./helpers";
+} from "./utils/helpers";
 import Header from "./components/Header";
 import Kitchen from "./components/Kitchen";
 import RecipeCard from "./components/RecipeCard";

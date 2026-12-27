@@ -2,8 +2,8 @@ import { useState } from "react";
 import Button from "react-bootstrap/Button";
 import Form from "react-bootstrap/Form";
 import Modal from "react-bootstrap/Modal";
-import { AGES, CATEGORIES } from "../categories";
-import { INGREDIENTS } from "../ingredients";
+import { AGES, CATEGORIES } from "../utils/categories";
+import { INGREDIENTS } from "../utils/ingredients";
 
 // An empty box means "not known", which the database saves as null
 function toText(value) {

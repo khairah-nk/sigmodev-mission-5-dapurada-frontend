@@ -31,6 +31,12 @@ Built with React, Vite and React Bootstrap.
 
 `VITE_API_URL` in `.env` is the address of the API, with no `/` at the end.
 
+## Folders
+
+- `src/components`: the parts of the page, such as the header and the recipe card
+- `src/services`: `api.js`, which sends requests to the API
+- `src/utils`: helper functions, and the lists of ages, categories and ingredients
+
 ## Recipe credits
 
 - **Baby recipes:** Amalina Mohd Daud, Baby Led Weaning Baby Kaiya's Tummy, Bento Noods, c4cooking, Cerita Jasmine, Ciera Sideri, Dapur Emak Benjamin di Jerman, NikomoguBaby&Kids and Sajian Sedap

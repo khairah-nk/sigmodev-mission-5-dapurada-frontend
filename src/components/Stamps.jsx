@@ -1,4 +1,4 @@
-import { getDrawing } from "../helpers";
+import { getDrawing } from "../utils/helpers";
 
 function Stamps({ recipes }) {
   const cooked = recipes.filter((recipe) => recipe.times_cooked > 0);

@@ -1,6 +1,6 @@
 import Button from "react-bootstrap/Button";
 import Form from "react-bootstrap/Form";
-import { AGES } from "../categories";
+import { AGES } from "../utils/categories";
 
 // The orange part at the top of the page
 function Header({ age, loaded, readyCount, message, onAgeChange, onAdd, onPick }) {

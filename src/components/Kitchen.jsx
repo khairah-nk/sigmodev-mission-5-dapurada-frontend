@@ -2,7 +2,7 @@ import { useState } from "react";
 import Button from "react-bootstrap/Button";
 import Card from "react-bootstrap/Card";
 import Form from "react-bootstrap/Form";
-import { INGREDIENTS } from "../ingredients";
+import { INGREDIENTS } from "../utils/ingredients";
 
 function Kitchen({ items, onAdd, onBought, onRemove }) {
   const [choice, setChoice] = useState("");
