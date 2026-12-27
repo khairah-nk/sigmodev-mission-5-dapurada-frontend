@@ -6,7 +6,6 @@ import { AGES } from "../utils/categories";
 function Header({
   age,
   loaded,
-  readyCount,
   message,
   isAdmin,
   onAgeChange,
@@ -48,9 +47,6 @@ function Header({
                 <option key={name} value={name}>{name}</option>
               ))}
             </Form.Select>
-            {loaded && (
-              <p className="fs-5 mt-3 mb-0">Recipes you can cook right now: {readyCount}</p>
-            )}
             <Button className="mt-3" variant="dark" size="lg" onClick={onPick} disabled={!loaded}>
               Pick for me
             </Button>

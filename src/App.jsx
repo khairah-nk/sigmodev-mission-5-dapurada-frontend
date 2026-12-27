@@ -192,7 +192,6 @@ function App() {
       <Header
         age={age}
         loaded={loaded}
-        readyCount={readyRecipes.length}
         message={message}
         isAdmin={isAdmin}
         onAgeChange={setAge}
