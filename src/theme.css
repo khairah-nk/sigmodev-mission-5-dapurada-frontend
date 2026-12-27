@@ -64,14 +64,10 @@ h4,
   text-wrap: balance;
 }
 
-/* Black section, for example "Unlock 2 recipes" */
-.strip {
-  background: var(--kicap);
-  color: var(--santan);
-}
-
-.strip span {
-  color: var(--labu);
+/* My stamps has its own colour, so it looks separate from the recipes */
+.stamps-section {
+  background: var(--labu-light);
+  border-top: 2px solid var(--kicap);
 }
 
 .card {
@@ -256,6 +252,7 @@ h4,
   display: flex;
   align-items: center;
   justify-content: center;
+  background: white;
   border: 2px dashed var(--muted);
   border-radius: 50%;
 }

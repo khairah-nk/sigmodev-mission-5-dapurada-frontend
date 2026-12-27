@@ -65,25 +65,3 @@ export function pickRandom(list) {
   const position = Math.floor(Math.random() * list.length);
   return list[position];
 }
-
-// Finds the one ingredient that would unlock the most recipes
-export function findBestBuy(recipes, items) {
-  const counts = {};
-
-  recipes.forEach((recipe) => {
-    const missing = getMissing(recipe, items);
-    if (missing.length === 1) {
-      const name = missing[0];
-      counts[name] = (counts[name] || 0) + 1;
-    }
-  });
-
-  let best = "";
-  Object.keys(counts).forEach((name) => {
-    if (best === "" || counts[name] > counts[best]) {
-      best = name;
-    }
-  });
-
-  return { name: best, count: counts[best] };
-}

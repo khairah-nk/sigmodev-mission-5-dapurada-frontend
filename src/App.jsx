@@ -6,7 +6,6 @@ import { sendRequest } from "./services/api";
 import { CATEGORIES } from "./utils/categories";
 import {
   filterRecipes,
-  findBestBuy,
   getMissing,
   getOtherRecipes,
   getReadyRecipes,
@@ -36,7 +35,6 @@ function App() {
   const shownRecipes = filterRecipes(recipes, age, category);
   const readyRecipes = getReadyRecipes(shownRecipes, items);
   const otherRecipes = getOtherRecipes(shownRecipes, items);
-  const bestBuy = findBestBuy(shownRecipes, items);
 
   // Load everything once, when the page opens
   useEffect(() => {
@@ -266,23 +264,11 @@ function App() {
         )}
       </main>
 
-      {bestBuy.name !== "" && (
-        <section className="strip py-4">
-          <div className="container d-flex flex-wrap gap-3 justify-content-between align-items-center">
-            <h2 className="mb-0">
-              Buy {bestBuy.name}.{" "}
-              <span>Unlock {bestBuy.count} {bestBuy.count === 1 ? "recipe" : "recipes"}.</span>
-            </h2>
-            <Button variant="primary" onClick={() => addToGroceries([bestBuy.name])}>
-              Add to grocery list
-            </Button>
-          </div>
-        </section>
-      )}
-
       {recipes.length > 0 && (
-        <div className="container py-5">
-          <Stamps recipes={recipes} />
+        <div className="stamps-section py-5 mt-4">
+          <div className="container">
+            <Stamps recipes={recipes} />
+          </div>
         </div>
       )}
 

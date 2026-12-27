@@ -21,7 +21,6 @@ Built with React, Vite and React Bootstrap.
 - Send missing ingredients to a grocery list. Press **Bought** to move them to your kitchen.
 - Press **Pick for me** when you can't decide
 - Earn a stamp for each recipe you cook, and level up from Baru mula to Ketua dapur
-- See which one ingredient would unlock the most recipes
 
 ## Run it on your computer
 
