@@ -3,15 +3,9 @@ import { getDrawing } from "../utils/helpers";
 function Stamps({ recipes }) {
   const cooked = recipes.filter((recipe) => recipe.times_cooked > 0);
 
-  // Add up how many times everything was cooked
-  let total = 0;
-  recipes.forEach((recipe) => {
-    total = total + recipe.times_cooked;
-  });
-
   let level = "Baru mula";
-  if (total >= 3) level = "Tukang masak";
-  if (total >= 6) level = "Ketua dapur";
+  if (cooked.length >= 3) level = "Tukang masak";
+  if (cooked.length >= 6) level = "Ketua dapur";
 
   return (
     <section>
@@ -26,7 +20,7 @@ function Stamps({ recipes }) {
             </div>
             {recipe.name}
             <br />
-            {recipe.times_cooked > 0 ? "Cooked " + recipe.times_cooked + "×" : "Not cooked yet"}
+            {recipe.times_cooked > 0 ? "Cooked" : "Not cooked yet"}
           </div>
         ))}
       </div>

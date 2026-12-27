@@ -18,10 +18,6 @@ function RecipeCard({ recipe, missing, isAdmin, onView, onEdit, onDelete, onCook
     setSaving(false);
   }
 
-  let cookLabel = "I cooked this";
-  if (cooked) cookLabel = "I cooked it again";
-  if (saving) cookLabel = "Saving...";
-
   return (
     <Card className="h-100">
       <div className={ready ? "card-pic orange" : "card-pic faded"}>
@@ -31,13 +27,7 @@ function RecipeCard({ recipe, missing, isAdmin, onView, onEdit, onDelete, onCook
           <img src={getDrawing(recipe)} alt="" />
         )}
 
-        {/* A new key makes the stamp animation play again after each click */}
-        {cooked && (
-          <div className="cooked-stamp" key={recipe.times_cooked}>
-            <strong>Sedap!</strong>
-            Cooked {recipe.times_cooked}×
-          </div>
-        )}
+        {cooked && <div className="cooked-icon" role="img" aria-label="Cooked">🔥</div>}
       </div>
 
       {ready ? (
@@ -59,11 +49,12 @@ function RecipeCard({ recipe, missing, isAdmin, onView, onEdit, onDelete, onCook
         <p>{allergens.length > 0 && "Common allergens: " + allergens.join(", ")}</p>
 
         <div className="mt-auto d-flex flex-wrap gap-2">
-          {ready ? (
-            <Button variant={cooked ? "light" : "primary"} onClick={handleCooked} disabled={saving}>
-              {cookLabel}
+          {ready && !cooked && (
+            <Button variant="primary" onClick={handleCooked} disabled={saving}>
+              {saving ? "Saving..." : "I cooked this"}
             </Button>
-          ) : (
+          )}
+          {!ready && (
             <Button variant="primary" onClick={onAddMissing}>Add to grocery list</Button>
           )}
           <Button variant="light" onClick={onView}>View</Button>

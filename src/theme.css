@@ -84,7 +84,7 @@ h4,
 
 /* Coloured area at the top of a card, holds a drawing */
 .card-pic {
-  position: relative; /* so the cooked stamp can sit on top */
+  position: relative; /* so the fire icon can sit on top */
   height: 200px;
   overflow: hidden;
   border-radius: 10px 10px 0 0;
@@ -234,42 +234,33 @@ h4,
   padding: 4px 8px;
 }
 
-/* The stamp on the picture of a recipe you have cooked */
-.cooked-stamp {
+/* The fire icon on the picture of a recipe you have cooked */
+.cooked-icon {
   position: absolute;
   top: 12px;
   right: 12px;
-  width: 104px;
-  height: 104px;
+  width: 60px;
+  height: 60px;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: var(--labu);
+  background: white;
   border: 2px solid var(--kicap);
-  outline: 4px solid white;
   border-radius: 50%;
-  font-size: 0.85rem;
-  font-weight: 600;
-  transform: rotate(-10deg);
-  animation: stamp-down 0.35s ease-out;
+  font-size: 1.9rem;
+  animation: pop-in 0.3s ease-out;
 }
 
-.cooked-stamp strong {
-  font-size: 1.15rem;
-}
-
-/* Starts big, then lands on the card like a real stamp */
-@keyframes stamp-down {
+/* The icon grows into place */
+@keyframes pop-in {
   from {
-    opacity: 0;
-    transform: rotate(-10deg) scale(2);
+    transform: scale(0);
   }
 }
 
 /* No movement for people who turned animations off */
 @media (prefers-reduced-motion: reduce) {
-  .cooked-stamp {
+  .cooked-icon {
     animation: none;
   }
 }
