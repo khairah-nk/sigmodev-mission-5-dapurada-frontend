@@ -10,6 +10,12 @@ function RecipeCard({ recipe, missing, isAdmin, onView, onEdit, onDelete, onCook
   const ready = missing.length === 0;
   const thumbnail = getThumbnail(recipe);
 
+  // Not every recipe has a chef
+  let chefLine = null;
+  if (recipe.chef) {
+    chefLine = <p className="mb-1">By {recipe.chef}</p>;
+  }
+
   // Turn the button off while saving, so a double click only counts once
   async function handleCooked() {
     setSaving(true);
@@ -39,7 +45,7 @@ function RecipeCard({ recipe, missing, isAdmin, onView, onEdit, onDelete, onCook
         </div>
 
         <h4 className="fs-4 mt-2 mb-1">{recipe.name}</h4>
-        {recipe.chef && <p className="mb-1">By {recipe.chef}</p>}
+        {chefLine}
         <p className="mb-1">Category: {recipe.category}</p>
         <Nutrition recipe={recipe} />
         <p>{recipe.ingredients.join(", ")}</p>

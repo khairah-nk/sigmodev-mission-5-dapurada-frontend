@@ -21,6 +21,12 @@ function RecipeDetails({ id, onClose }) {
     loadRecipe();
   }, [id]);
 
+  // Not every recipe has a chef. The recipe is null until it loads.
+  let chefLine = null;
+  if (recipe && recipe.chef) {
+    chefLine = <p className="mb-1">By {recipe.chef}</p>;
+  }
+
   return (
     <Modal show onHide={onClose} centered aria-labelledby="details-title">
       <Modal.Header closeButton>
@@ -33,7 +39,7 @@ function RecipeDetails({ id, onClose }) {
 
         {recipe && (
           <>
-            {recipe.chef && <p className="mb-1">By {recipe.chef}</p>}
+            {chefLine}
             <p className="mb-1">Age: {recipe.age}</p>
             <p className="mb-1">Category: {recipe.category}</p>
             <Nutrition recipe={recipe} />
