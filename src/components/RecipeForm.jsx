@@ -1,6 +1,5 @@
 import { useState } from "react";
 import Button from "react-bootstrap/Button";
-import Form from "react-bootstrap/Form";
 import Modal from "react-bootstrap/Modal";
 import { AGES, CATEGORIES } from "../utils/categories";
 import { INGREDIENTS } from "../utils/ingredients";
@@ -85,111 +84,142 @@ function RecipeForm({ recipe, onSave, onClose }) {
 
   return (
     <Modal show onHide={onClose} size="lg" aria-labelledby="form-title">
-      <Form onSubmit={handleSubmit} noValidate>
+      <form onSubmit={handleSubmit} noValidate>
         <Modal.Header closeButton>
           <Modal.Title as="h2" id="form-title">{recipe.id ? "Edit recipe" : "Add a recipe"}</Modal.Title>
         </Modal.Header>
 
         <Modal.Body>
-          <Form.Group className="mb-3" controlId="name">
-            <Form.Label>Recipe name</Form.Label>
-            <Form.Control value={name} onChange={(event) => setName(event.target.value)} />
-          </Form.Group>
+          <div className="mb-3">
+            <label className="form-label" htmlFor="name">Recipe name</label>
+            <input
+              id="name"
+              className="form-control"
+              value={name}
+              onChange={(event) => setName(event.target.value)}
+            />
+          </div>
 
-          <Form.Group className="mb-3" controlId="category">
-            <Form.Label>Category</Form.Label>
-            <Form.Select value={category} onChange={(event) => setCategory(event.target.value)}>
+          <div className="mb-3">
+            <label className="form-label" htmlFor="category">Category</label>
+            <select
+              id="category"
+              className="form-select"
+              value={category}
+              onChange={(event) => setCategory(event.target.value)}
+            >
               <option value="">Choose a category</option>
               {CATEGORIES.map((name) => (
                 <option key={name} value={name}>{name}</option>
               ))}
-            </Form.Select>
-          </Form.Group>
+            </select>
+          </div>
 
-          <Form.Group className="mb-3" controlId="age">
-            <Form.Label>Age</Form.Label>
-            <Form.Select value={age} onChange={(event) => setAge(event.target.value)}>
+          <div className="mb-3">
+            <label className="form-label" htmlFor="age">Age</label>
+            <select
+              id="age"
+              className="form-select"
+              value={age}
+              onChange={(event) => setAge(event.target.value)}
+            >
               <option value="">Choose an age</option>
               {AGES.map((name) => (
                 <option key={name} value={name}>{name}</option>
               ))}
-            </Form.Select>
-          </Form.Group>
+            </select>
+          </div>
 
-          <Form.Group className="mb-3" controlId="chef">
-            <Form.Label>Recipe by (optional)</Form.Label>
-            <Form.Control value={chef} onChange={(event) => setChef(event.target.value)} />
-          </Form.Group>
+          <div className="mb-3">
+            <label className="form-label" htmlFor="chef">Recipe by (optional)</label>
+            <input
+              id="chef"
+              className="form-control"
+              value={chef}
+              onChange={(event) => setChef(event.target.value)}
+            />
+          </div>
 
           <fieldset className="mb-3">
             <legend className="fs-6">Ingredients</legend>
             {INGREDIENTS.map((name) => (
-              <Form.Check
-                inline
-                key={name}
-                id={"ingredient-" + name}
-                label={name}
-                checked={ingredients.includes(name)}
-                onChange={() => toggleIngredient(name)}
-              />
+              <div className="form-check form-check-inline" key={name}>
+                <input
+                  type="checkbox"
+                  id={"ingredient-" + name}
+                  className="form-check-input"
+                  checked={ingredients.includes(name)}
+                  onChange={() => toggleIngredient(name)}
+                />
+                <label className="form-check-label" htmlFor={"ingredient-" + name}>{name}</label>
+              </div>
             ))}
           </fieldset>
 
           <fieldset className="mb-3">
             <legend className="fs-6">Nutrition for one serving (optional)</legend>
             <div className="row g-2 align-items-end">
-              <Form.Group className="col-4" controlId="calories">
-                <Form.Label>Calories</Form.Label>
-                <Form.Control
+              <div className="col-4">
+                <label className="form-label" htmlFor="calories">Calories</label>
+                <input
+                  id="calories"
+                  className="form-control"
                   type="number"
                   min="0"
                   step="any"
                   value={calories}
                   onChange={(event) => setCalories(event.target.value)}
                 />
-              </Form.Group>
-              <Form.Group className="col-4" controlId="protein">
-                <Form.Label>Protein (g)</Form.Label>
-                <Form.Control
+              </div>
+              <div className="col-4">
+                <label className="form-label" htmlFor="protein">Protein (g)</label>
+                <input
+                  id="protein"
+                  className="form-control"
                   type="number"
                   min="0"
                   step="any"
                   value={protein}
                   onChange={(event) => setProtein(event.target.value)}
                 />
-              </Form.Group>
-              <Form.Group className="col-4" controlId="iron">
-                <Form.Label>Iron (mg)</Form.Label>
-                <Form.Control
+              </div>
+              <div className="col-4">
+                <label className="form-label" htmlFor="iron">Iron (mg)</label>
+                <input
+                  id="iron"
+                  className="form-control"
                   type="number"
                   min="0"
                   step="any"
                   value={iron}
                   onChange={(event) => setIron(event.target.value)}
                 />
-              </Form.Group>
+              </div>
             </div>
           </fieldset>
 
-          <Form.Group className="mb-3" controlId="instructions">
-            <Form.Label>Steps (optional)</Form.Label>
-            <Form.Control
-              as="textarea"
+          <div className="mb-3">
+            <label className="form-label" htmlFor="instructions">Steps (optional)</label>
+            <textarea
+              id="instructions"
+              className="form-control"
               rows={5}
               value={instructions}
               onChange={(event) => setInstructions(event.target.value)}
             />
-          </Form.Group>
+          </div>
 
-          <Form.Group controlId="video">
-            <Form.Label>Link to the original video (optional)</Form.Label>
-            <Form.Control
+          <div>
+            <label className="form-label" htmlFor="video">Link to the original video (optional)</label>
+            <input
+              id="video"
+              className="form-control"
               type="url"
               placeholder="https://"
               value={videoUrl}
               onChange={(event) => setVideoUrl(event.target.value)}
             />
-          </Form.Group>
+          </div>
         </Modal.Body>
 
         <Modal.Footer>
@@ -199,7 +229,7 @@ function RecipeForm({ recipe, onSave, onClose }) {
             {saving ? "Saving..." : "Save recipe"}
           </Button>
         </Modal.Footer>
-      </Form>
+      </form>
     </Modal>
   );
 }
