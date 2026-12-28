@@ -1,7 +1,6 @@
 import { useState } from "react";
 import Button from "react-bootstrap/Button";
 import Card from "react-bootstrap/Card";
-import Form from "react-bootstrap/Form";
 import { INGREDIENTS } from "../utils/ingredients";
 
 function Kitchen({ items, onAdd, onBought, onRemove }) {
@@ -28,8 +27,9 @@ function Kitchen({ items, onAdd, onBought, onRemove }) {
           <Card.Body>
             <h2>In my kitchen</h2>
 
-            <Form className="d-flex gap-2 mb-3" onSubmit={handleSubmit}>
-              <Form.Select
+            <form className="d-flex gap-2 mb-3" onSubmit={handleSubmit}>
+              <select
+                className="form-select"
                 aria-label="Choose an ingredient"
                 value={choice}
                 onChange={(event) => setChoice(event.target.value)}
@@ -38,9 +38,9 @@ function Kitchen({ items, onAdd, onBought, onRemove }) {
                 {options.map((name) => (
                   <option key={name} value={name}>{name}</option>
                 ))}
-              </Form.Select>
+              </select>
               <Button variant="primary" type="submit">Add</Button>
-            </Form>
+            </form>
 
             {kitchen.length === 0 && <p>Peti kosong. Add your first ingredient.</p>}
 

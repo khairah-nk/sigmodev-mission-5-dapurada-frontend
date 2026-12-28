@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import Alert from "react-bootstrap/Alert";
 import Button from "react-bootstrap/Button";
-import Form from "react-bootstrap/Form";
 import { sendRequest } from "./services/api";
 import { CATEGORIES } from "./utils/categories";
 import {
@@ -213,8 +212,8 @@ function App() {
 
             <div className="d-flex flex-wrap gap-2 justify-content-between align-items-center mt-5 mb-3">
               <h2 className="mb-0">Recipes</h2>
-              <Form.Select
-                className="w-auto"
+              <select
+                className="form-select w-auto"
                 aria-label="Filter by category"
                 value={category}
                 onChange={(event) => setCategory(event.target.value)}
@@ -223,7 +222,7 @@ function App() {
                 {CATEGORIES.map((name) => (
                   <option key={name} value={name}>{name}</option>
                 ))}
-              </Form.Select>
+              </select>
             </div>
 
             {recipes.length === 0 && (

@@ -1,5 +1,4 @@
 import Button from "react-bootstrap/Button";
-import Form from "react-bootstrap/Form";
 import { AGES } from "../utils/categories";
 
 // The orange part at the top of the page
@@ -19,13 +18,16 @@ function Header({
         <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-5">
           <div className="logo fs-3">Anak<span>Makan</span>Apa</div>
           <div className="d-flex align-items-center gap-3">
-            <Form.Check
-              type="switch"
-              id="admin-switch"
-              label="Admin"
-              checked={isAdmin}
-              onChange={(event) => onAdminChange(event.target.checked)}
-            />
+            <div className="form-check form-switch">
+              <input
+                type="checkbox"
+                id="admin-switch"
+                className="form-check-input"
+                checked={isAdmin}
+                onChange={(event) => onAdminChange(event.target.checked)}
+              />
+              <label className="form-check-label" htmlFor="admin-switch">Admin</label>
+            </div>
             <Button variant="light" onClick={onAdd}>Add recipe</Button>
           </div>
         </div>
