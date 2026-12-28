@@ -31,6 +31,81 @@ Built with React, Vite and React Bootstrap.
 
 `VITE_API_URL` in `.env` is the address of the API, with no `/` at the end.
 
+## API endpoints
+
+The website gets and saves all its data through these endpoints. Every request goes through `sendRequest` in `src/services/api.js`.
+
+**Live API:** https://sigmodev-mission-5-dapurada-backend.vercel.app
+
+### Recipes
+
+| Method | Address | What it does | When the website uses it |
+|---|---|---|---|
+| GET | `/recipes` | Get all recipes, newest first | The page opens |
+| GET | `/recipes/:id` | Get one recipe | You press **View** |
+| POST | `/recipes` | Add a recipe | You save a new recipe |
+| PATCH | `/recipes/:id` | Edit a recipe. Send only what changed. | You save an edited recipe |
+| PATCH | `/recipes/:id/cooked` | Add 1 to the cooked count | You mark a recipe as cooked |
+| DELETE | `/recipes/:id` | Delete a recipe | You press **Delete** |
+
+### Kitchen and grocery items
+
+| Method | Address | What it does | When the website uses it |
+|---|---|---|---|
+| GET | `/items` | Get all items | The page opens |
+| POST | `/items` | Add an item | You add to your kitchen or grocery list |
+| PATCH | `/items/:id` | Change an item's status | You press **Bought** |
+| DELETE | `/items/:id` | Remove an item | You remove an item |
+
+`:id` is the number of the recipe or item, for example `/recipes/1`.
+
+### Example: add a recipe
+
+Send this to `POST /recipes`:
+
+```json
+{
+  "name": "Telur Dadar",
+  "category": "Egg",
+  "age": "1-2 years",
+  "chef": "Mak",
+  "ingredients": ["egg", "onion"],
+  "instructions": "Beat the eggs, add the onion, then fry.",
+  "video_url": "https://www.youtube.com/",
+  "calories": 95,
+  "protein": 7,
+  "iron": 1.3
+}
+```
+
+Only `name`, `category`, `age` and `ingredients` are required. `age` must be `6-8 months`, `9-11 months` or `1-2 years`.
+
+The API replies with status 201 and the saved recipe, including its new `id` and `times_cooked`.
+
+### Example: add an item
+
+Send this to `POST /items`:
+
+```json
+{ "name": "egg", "status": "have" }
+```
+
+`status` is `have` (in the kitchen) or `to_buy` (on the grocery list).
+
+### Errors
+
+When something goes wrong, the API sends a message, and the website shows it on the page:
+
+```json
+{ "error": "Recipe not found" }
+```
+
+| Status | Meaning |
+|---|---|
+| 400 | Something you sent is missing or wrong |
+| 404 | Not found |
+| 500 | Something went wrong on the server |
+
 ## Folders
 
 - `src/components`: the parts of the page, such as the header and the recipe card
