@@ -82,6 +82,12 @@ function RecipeForm({ recipe, onSave, onClose }) {
     }
   }
 
+  // Starts as null, which shows nothing
+  let errorLine = null;
+  if (error) {
+    errorLine = <p className="text-danger me-auto mb-0" role="alert">{error}</p>;
+  }
+
   return (
     <Modal show onHide={onClose} size="lg" aria-labelledby="form-title">
       <form onSubmit={handleSubmit} noValidate>
@@ -223,7 +229,7 @@ function RecipeForm({ recipe, onSave, onClose }) {
         </Modal.Body>
 
         <Modal.Footer>
-          {error && <p className="text-danger me-auto mb-0" role="alert">{error}</p>}
+          {errorLine}
           <Button variant="light" onClick={onClose}>Cancel</Button>
           <Button variant="primary" type="submit" disabled={saving}>
             {saving ? "Saving..." : "Save recipe"}

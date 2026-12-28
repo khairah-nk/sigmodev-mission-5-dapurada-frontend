@@ -184,6 +184,123 @@ function App() {
     );
   }
 
+  // Each part below starts as null, which shows nothing.
+  // The if fills it in when we need it.
+
+  let errorBox = null;
+  if (error) {
+    errorBox = <Alert variant="danger">{error}</Alert>;
+  }
+
+  let loadingText = null;
+  if (loading) {
+    loadingText = <p>Loading recipes...</p>;
+  }
+
+  let emptyText = null;
+  if (recipes.length === 0) {
+    emptyText = (
+      <>
+        <p>No recipes yet. Add your first recipe.</p>
+        <Button variant="primary" onClick={() => setFormRecipe({})}>Add recipe</Button>
+      </>
+    );
+  }
+
+  let noMatchText = null;
+  if (recipes.length > 0 && shownRecipes.length === 0) {
+    noMatchText = <p>No recipes for this age and category yet.</p>;
+  }
+
+  let readySection = null;
+  if (readyRecipes.length > 0) {
+    readySection = (
+      <>
+        <h3 className="mt-4 mb-3">
+          <span className="me-2">✓</span>You can cook these now ({readyRecipes.length})
+        </h3>
+        <div className="row g-3">{readyRecipes.map(showCard)}</div>
+      </>
+    );
+  }
+
+  let otherSection = null;
+  if (otherRecipes.length > 0) {
+    otherSection = (
+      <>
+        <h3 className="mt-5 mb-3">
+          You need to buy something first ({otherRecipes.length})
+        </h3>
+        <div className="row g-3">{otherRecipes.map(showCard)}</div>
+      </>
+    );
+  }
+
+  // The main part of the page, once the data has arrived
+  let page = null;
+  if (loaded) {
+    page = (
+      <>
+        <Kitchen
+          items={items}
+          onAdd={addToKitchen}
+          onBought={(item) => changeStatus(item, "have")}
+          onRemove={removeItem}
+        />
+
+        <div className="d-flex flex-wrap gap-2 justify-content-between align-items-center mt-5 mb-3">
+          <h2 className="mb-0">Recipes</h2>
+          <select
+            className="form-select w-auto"
+            aria-label="Filter by category"
+            value={category}
+            onChange={(event) => setCategory(event.target.value)}
+          >
+            <option value="">All categories</option>
+            {CATEGORIES.map((name) => (
+              <option key={name} value={name}>{name}</option>
+            ))}
+          </select>
+        </div>
+
+        {emptyText}
+        {noMatchText}
+
+        <p>
+          Ages are only a guide. Try one new food at a time and watch for allergies. Take out
+          every bone, cut food small, and always stay with your child while they eat. Not sure?
+          Ask your doctor.
+        </p>
+
+        {readySection}
+        {otherSection}
+      </>
+    );
+  }
+
+  let stampsSection = null;
+  if (recipes.length > 0) {
+    stampsSection = (
+      <div className="stamps-section py-5 mt-4">
+        <div className="container">
+          <Stamps recipes={recipes} />
+        </div>
+      </div>
+    );
+  }
+
+  let detailsPopup = null;
+  if (selectedId) {
+    detailsPopup = <RecipeDetails id={selectedId} onClose={() => setSelectedId(null)} />;
+  }
+
+  let formPopup = null;
+  if (formRecipe) {
+    formPopup = (
+      <RecipeForm recipe={formRecipe} onSave={saveRecipe} onClose={() => setFormRecipe(null)} />
+    );
+  }
+
   return (
     <>
       <Header
@@ -198,84 +315,14 @@ function App() {
       />
 
       <main className="container py-4">
-        {error && <Alert variant="danger">{error}</Alert>}
-        {loading && <p>Loading recipes...</p>}
-
-        {loaded && (
-          <>
-            <Kitchen
-              items={items}
-              onAdd={addToKitchen}
-              onBought={(item) => changeStatus(item, "have")}
-              onRemove={removeItem}
-            />
-
-            <div className="d-flex flex-wrap gap-2 justify-content-between align-items-center mt-5 mb-3">
-              <h2 className="mb-0">Recipes</h2>
-              <select
-                className="form-select w-auto"
-                aria-label="Filter by category"
-                value={category}
-                onChange={(event) => setCategory(event.target.value)}
-              >
-                <option value="">All categories</option>
-                {CATEGORIES.map((name) => (
-                  <option key={name} value={name}>{name}</option>
-                ))}
-              </select>
-            </div>
-
-            {recipes.length === 0 && (
-              <>
-                <p>No recipes yet. Add your first recipe.</p>
-                <Button variant="primary" onClick={() => setFormRecipe({})}>Add recipe</Button>
-              </>
-            )}
-
-            {recipes.length > 0 && shownRecipes.length === 0 && (
-              <p>No recipes for this age and category yet.</p>
-            )}
-
-            <p>
-              Ages are only a guide. Try one new food at a time and watch for allergies. Take out
-              every bone, cut food small, and always stay with your child while they eat. Not sure?
-              Ask your doctor.
-            </p>
-
-            {readyRecipes.length > 0 && (
-              <>
-                <h3 className="mt-4 mb-3">
-                  <span className="me-2">✓</span>You can cook these now ({readyRecipes.length})
-                </h3>
-                <div className="row g-3">{readyRecipes.map(showCard)}</div>
-              </>
-            )}
-
-            {otherRecipes.length > 0 && (
-              <>
-                <h3 className="mt-5 mb-3">
-                  You need to buy something first ({otherRecipes.length})
-                </h3>
-                <div className="row g-3">{otherRecipes.map(showCard)}</div>
-              </>
-            )}
-          </>
-        )}
+        {errorBox}
+        {loadingText}
+        {page}
       </main>
 
-      {recipes.length > 0 && (
-        <div className="stamps-section py-5 mt-4">
-          <div className="container">
-            <Stamps recipes={recipes} />
-          </div>
-        </div>
-      )}
-
-      {selectedId && <RecipeDetails id={selectedId} onClose={() => setSelectedId(null)} />}
-
-      {formRecipe && (
-        <RecipeForm recipe={formRecipe} onSave={saveRecipe} onClose={() => setFormRecipe(null)} />
-      )}
+      {stampsSection}
+      {detailsPopup}
+      {formPopup}
     </>
   );
 }

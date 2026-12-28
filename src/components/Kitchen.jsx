@@ -20,6 +20,17 @@ function Kitchen({ items, onAdd, onBought, onRemove }) {
     setChoice("");
   }
 
+  // These start as null, which shows nothing
+  let emptyKitchen = null;
+  if (kitchen.length === 0) {
+    emptyKitchen = <p>Peti kosong. Add your first ingredient.</p>;
+  }
+
+  let emptyGroceries = null;
+  if (groceries.length === 0) {
+    emptyGroceries = <p>Nothing to buy yet.</p>;
+  }
+
   return (
     <div className="row g-3">
       <div className="col-md-7">
@@ -42,7 +53,7 @@ function Kitchen({ items, onAdd, onBought, onRemove }) {
               <Button variant="primary" type="submit">Add</Button>
             </form>
 
-            {kitchen.length === 0 && <p>Peti kosong. Add your first ingredient.</p>}
+            {emptyKitchen}
 
             <div className="d-flex flex-wrap gap-2">
               {kitchen.map((item) => (
@@ -60,7 +71,7 @@ function Kitchen({ items, onAdd, onBought, onRemove }) {
         <Card className="h-100">
           <Card.Body>
             <h2>Grocery list</h2>
-            {groceries.length === 0 && <p>Nothing to buy yet.</p>}
+            {emptyGroceries}
 
             {groceries.map((item) => (
               <div className="d-flex align-items-center gap-2 mb-2" key={item.id}>

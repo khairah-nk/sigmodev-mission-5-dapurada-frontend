@@ -21,10 +21,61 @@ function RecipeDetails({ id, onClose }) {
     loadRecipe();
   }, [id]);
 
-  // Not every recipe has a chef. The recipe is null until it loads.
+  // Each part below starts as null, which shows nothing.
+  // The if fills it in when we need it.
+
+  let errorLine = null;
+  if (error) {
+    errorLine = <p role="alert">{error}</p>;
+  }
+
+  // No recipe yet and no error means we are still waiting
+  let loadingText = null;
+  if (!recipe && !error) {
+    loadingText = <p>Loading...</p>;
+  }
+
+  // The recipe is null until it loads, so we check it first
   let chefLine = null;
   if (recipe && recipe.chef) {
     chefLine = <p className="mb-1">By {recipe.chef}</p>;
+  }
+
+  let steps = null;
+  if (recipe && recipe.instructions) {
+    steps = (
+      <>
+        <h3 className="fs-5">Steps</h3>
+        <p className="steps">{recipe.instructions}</p>
+      </>
+    );
+  }
+
+  let videoLink = null;
+  if (recipe && recipe.video_url) {
+    videoLink = (
+      <a href={recipe.video_url} target="_blank" rel="noreferrer">
+        Watch the original video
+      </a>
+    );
+  }
+
+  let details = null;
+  if (recipe) {
+    details = (
+      <>
+        {chefLine}
+        <p className="mb-1">Age: {recipe.age}</p>
+        <p className="mb-1">Category: {recipe.category}</p>
+        <Nutrition recipe={recipe} />
+
+        <h3 className="fs-5 mt-3">Ingredients</h3>
+        <p>{recipe.ingredients.join(", ")}</p>
+
+        {steps}
+        {videoLink}
+      </>
+    );
   }
 
   return (
@@ -34,33 +85,9 @@ function RecipeDetails({ id, onClose }) {
       </Modal.Header>
 
       <Modal.Body>
-        {error && <p role="alert">{error}</p>}
-        {!recipe && !error && <p>Loading...</p>}
-
-        {recipe && (
-          <>
-            {chefLine}
-            <p className="mb-1">Age: {recipe.age}</p>
-            <p className="mb-1">Category: {recipe.category}</p>
-            <Nutrition recipe={recipe} />
-
-            <h3 className="fs-5 mt-3">Ingredients</h3>
-            <p>{recipe.ingredients.join(", ")}</p>
-
-            {recipe.instructions && (
-              <>
-                <h3 className="fs-5">Steps</h3>
-                <p className="steps">{recipe.instructions}</p>
-              </>
-            )}
-
-            {recipe.video_url && (
-              <a href={recipe.video_url} target="_blank" rel="noreferrer">
-                Watch the original video
-              </a>
-            )}
-          </>
-        )}
+        {errorLine}
+        {loadingText}
+        {details}
       </Modal.Body>
     </Modal>
   );
