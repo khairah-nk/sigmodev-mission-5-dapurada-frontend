@@ -4,6 +4,9 @@ function Stamps({ recipes }) {
   let level = "Baru mula";
   if (cooked.length >= 3) level = "Tukang masak";
   if (cooked.length >= 6) level = "Ketua dapur";
+  if (cooked.length >= 10) level = "Chef keluarga";
+  if (cooked.length >= 15) level = "Sifu dapur";
+  if (cooked.length >= 20) level = "Legenda dapur";
 
   return (
     <section>

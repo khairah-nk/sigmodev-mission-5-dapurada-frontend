@@ -20,7 +20,7 @@ Built with React, Vite and React Bootstrap.
 - Give each recipe a category, and show one category at a time
 - Send missing ingredients to a grocery list. Press **Bought** to move them to your kitchen.
 - Press **Pick for me** when you can't decide
-- Earn a stamp for each recipe you cook, and level up from Baru mula to Ketua dapur
+- Earn a stamp for each recipe you cook, and level up from Baru mula to Legenda dapur
 
 ## Run it on your computer
 
